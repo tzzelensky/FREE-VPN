@@ -1,0 +1,545 @@
+/* Раздел «Роутеры» (WireGuard + OpenVPN TCP) — только CSS-токены из tokens.css */
+
+.routers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.routers-server-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.routers-server-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.routers-server-card:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.routers-server-card.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-btn);
+}
+
+.routers-server-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.routers-server-card__title {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.routers-server-card__host {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.routers-server-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.routers-proto-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.routers-proto-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.routers-grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.routers-mtu-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.routers-mtu-chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.routers-mtu-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.routers-mtu-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.routers-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+.routers-status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+}
+
+.routers-status-banner.is-ok {
+  border-color: var(--ok);
+}
+
+.routers-status-banner.is-warn {
+  border-color: var(--warn);
+}
+
+.routers-status-banner.is-danger {
+  border-color: var(--danger);
+}
+
+.routers-add-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(160px, 1.1fr) minmax(100px, 0.7fr) auto;
+  gap: 0.65rem;
+  align-items: end;
+  padding: 0.85rem;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: var(--surface-inset);
+  margin-bottom: 0.95rem;
+}
+
+.routers-add-form--ovpn {
+  grid-template-columns: minmax(200px, 1.5fr) minmax(180px, 1.2fr) auto;
+}
+
+.routers-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.routers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.routers-table th,
+.routers-table td {
+  padding: 0.65rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.routers-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.routers-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+.routers-peer-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.routers-peer-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.routers-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.routers-mtu-inline {
+  width: 78px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.8rem;
+}
+
+.routers-empty {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.routers-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Модалка «Настройка роутера (WireGuard)» */
+.routers-cudy-modal {
+  width: min(860px, 94vw);
+  max-width: 860px;
+}
+
+.routers-cudy-head {
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.routers-cudy-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.routers-cudy-title-row h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.routers-cudy-peer-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.routers-cudy-body {
+  padding: 1rem 1.25rem;
+  max-height: min(74vh, 680px);
+  overflow-y: auto;
+}
+
+.routers-cudy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.routers-cudy-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.routers-cudy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.routers-cudy-group-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding-left: 0.15rem;
+}
+
+.routers-cudy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.routers-cudy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  min-width: 0;
+}
+
+.routers-cudy-field:first-child,
+.routers-cudy-field:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+.routers-cudy-field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.routers-cudy-label {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.routers-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.routers-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.routers-copy-btn.is-copied {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.routers-cudy-val {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text);
+  word-break: break-all;
+  user-select: all;
+  font-variant-numeric: tabular-nums;
+}
+
+.routers-cudy-val.is-masked {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  user-select: none;
+}
+
+.routers-cudy-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: sticky;
+  top: 0;
+}
+
+.routers-cudy-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  text-align: center;
+}
+
+.routers-cudy-qr-frame {
+  display: inline-flex;
+  padding: 8px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.routers-cudy-qr-frame img {
+  display: block;
+  width: 184px;
+  height: 184px;
+}
+
+.routers-cudy-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.routers-cudy-aside-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.routers-aside-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.routers-cudy-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  padding: 0.85rem 1.25rem;
+}
+
+/* Компактный режим админки */
+html.admin-compact .routers-server-card {
+  padding: 0.65rem 0.8rem;
+}
+
+html.admin-compact .routers-table th,
+html.admin-compact .routers-table td {
+  padding: 0.45rem 0.45rem;
+}
+
+@media (max-width: 900px) {
+  .routers-add-form,
+  .routers-add-form--ovpn {
+    grid-template-columns: 1fr;
+  }
+
+  .routers-cudy-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .routers-cudy-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .routers-server-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .routers-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .routers-mtu-inline {
+    width: 92px;
+  }
+
+  .routers-btn-sm {
+    min-height: 36px;
+    height: auto;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .routers-copy-btn {
+    min-height: 32px;
+    height: auto;
+    padding: 0.2rem 0.65rem;
+  }
+
+  .routers-cudy-modal {
+    width: calc(100vw - 1rem);
+    max-width: 100%;
+  }
+
+  .routers-cudy-body {
+    padding: 0.8rem 0.85rem;
+    max-height: min(74dvh, 680px);
+  }
+
+  .routers-cudy-footer {
+    padding: 0.75rem 0.85rem max(0.75rem, env(safe-area-inset-bottom, 0px));
+    flex-wrap: wrap;
+  }
+
+  .routers-cudy-footer > button {
+    flex: 1 1 auto;
+    min-height: 2.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .routers-cudy-grid {
+    grid-template-columns: 1fr;
+  }
+}

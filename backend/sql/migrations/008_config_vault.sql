@@ -1,0 +1,67 @@
+-- Конфиг-хранилище: config_vault.json. Счётчики и настройки — в app_settings (config_vault.*).
+CREATE TABLE IF NOT EXISTS config_vault_keys (
+  id BIGINT NOT NULL PRIMARY KEY,
+  name VARCHAR(191) NULL,
+  raw_uri LONGTEXT NULL,
+  masked_uri TEXT NULL,
+  active TINYINT(1) NULL,
+  added_to_subscriptions TINYINT(1) NULL,
+  subscription_mode VARCHAR(16) NULL,
+  subscription_user_ids LONGTEXT NULL,
+  last_check_at VARCHAR(64) NULL,
+  last_check_status VARCHAR(16) NULL,
+  last_check_latency_ms INT NULL,
+  last_error TEXT NULL,
+  unavailable_since VARCHAR(64) NULL,
+  notify_on_fail TINYINT(1) NULL,
+  last_notified_status VARCHAR(16) NULL,
+  last_notify_at VARCHAR(64) NULL,
+  group_id BIGINT NULL,
+  client_json LONGTEXT NULL,
+  parsed_address TEXT NULL,
+  parsed_port INT NULL,
+  parsed_uuid TEXT NULL,
+  parsed_network TEXT NULL,
+  parsed_security TEXT NULL,
+  parsed_flow TEXT NULL,
+  parsed_sni TEXT NULL,
+  parsed_fingerprint TEXT NULL,
+  parsed_public_key TEXT NULL,
+  parsed_short_id TEXT NULL,
+  created_at VARCHAR(64) NULL,
+  updated_at VARCHAR(64) NULL,
+  _extra LONGTEXT NULL,
+  _seq BIGINT NOT NULL DEFAULT 0,
+  KEY idx_config_vault_keys_seq (_seq),
+  KEY idx_config_vault_keys_group (group_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS config_vault_groups (
+  id BIGINT NOT NULL PRIMARY KEY,
+  name VARCHAR(191) NULL,
+  created_at VARCHAR(64) NULL,
+  updated_at VARCHAR(64) NULL,
+  _extra LONGTEXT NULL,
+  _seq BIGINT NOT NULL DEFAULT 0,
+  KEY idx_config_vault_groups_seq (_seq)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS config_vault_checks (
+  id BIGINT NOT NULL PRIMARY KEY,
+  key_id BIGINT NULL,
+  checked_at VARCHAR(64) NULL,
+  attempts_total INT NULL,
+  attempts_success INT NULL,
+  attempts_failed INT NULL,
+  avg_latency_ms INT NULL,
+  min_latency_ms INT NULL,
+  max_latency_ms INT NULL,
+  status VARCHAR(16) NULL,
+  error_message TEXT NULL,
+  triggered_by VARCHAR(16) NULL,
+  notification_sent TINYINT(1) NULL,
+  _extra LONGTEXT NULL,
+  _seq BIGINT NOT NULL DEFAULT 0,
+  KEY idx_config_vault_checks_seq (_seq),
+  KEY idx_config_vault_checks_key (key_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

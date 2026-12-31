@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("vpn-admin-theme");
+          document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+          document.documentElement.style.colorScheme = t === "light" ? "light" : "dark";
+          document.documentElement.classList.remove("admin-theme-animating");
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Панель управления</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=376" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=376" />
+    <link rel="apple-touch-icon" href="/favicon.svg?v=376" />
+    <style>
+      :root {
+        --app-boot-bg: #0c0f17;
+        --app-boot-text: #f1f5f9;
+        --app-boot-accent: #3b82f6;
+        --app-boot-border: rgba(148, 163, 184, 0.16);
+      }
+      html[data-theme="light"] {
+        --app-boot-bg: #f8fafc;
+        --app-boot-text: #0f172a;
+        --app-boot-accent: #2563eb;
+        --app-boot-border: rgba(15, 23, 42, 0.12);
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--app-boot-bg);
+        color: var(--app-boot-text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        min-height: 100vh;
+      }
+      .boot-loader-container {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+      .boot-spinner-wrap {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .boot-spinner {
+        display: block;
+        width: 72px;
+        height: 72px;
+        transform: rotate(-90deg);
+      }
+      .boot-spinner__track {
+        fill: none;
+        stroke: var(--app-boot-border);
+        stroke-width: 2.5;
+      }
+      .boot-spinner__sweep {
+        fill: none;
+        stroke: var(--app-boot-accent);
+        stroke-opacity: 0.28;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-dasharray: 46 165;
+        transform-origin: center;
+        animation: boot-spin 1.1s linear infinite;
+      }
+      .boot-spinner__arc {
+        fill: none;
+        stroke: var(--app-boot-accent);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-dasharray: 210.49;
+        stroke-dashoffset: 208.38;
+        transition: stroke-dashoffset 120ms linear;
+      }
+      .boot-percent {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--app-boot-text);
+        user-select: none;
+      }
+      @keyframes boot-spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-loader-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1" aria-busy="true" aria-live="polite">
+        <div class="boot-spinner-wrap">
+          <svg class="boot-spinner" viewBox="0 0 72 72" aria-hidden="true">
+            <circle class="boot-spinner__track" cx="36" cy="36" r="33.5" />
+            <circle class="boot-spinner__sweep" cx="36" cy="36" r="33.5" />
+            <circle id="boot-arc" class="boot-spinner__arc" cx="36" cy="36" r="33.5" />
+          </svg>
+          <span id="boot-percent" class="boot-percent">1%</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var start = Date.now();
+        window.__bootProgressStart = start;
+        var circ = 2 * Math.PI * 33.5;
+        var timer = setInterval(function () {
+          var arc = document.getElementById("boot-arc");
+          var pct = document.getElementById("boot-percent");
+          if (!arc || !pct) {
+            clearInterval(timer);
+            return;
+          }
+          var sec = (Date.now() - start) / 1000;
+          var p = Math.max(1, Math.min(99, Math.round(1 + 98 * (1 - Math.exp(-sec / 2.2)))));
+          pct.textContent = p + "%";
+          arc.style.strokeDashoffset = String(circ * (1 - p / 100));
+          var box = arc.closest("[role='progressbar']");
+          if (box) box.setAttribute("aria-valuenow", String(p));
+        }, 80);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

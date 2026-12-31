@@ -1,0 +1,1380 @@
+/* Atmospheric Glass («Матовое стекло») — единые стили рулетки, кейса и 5 модалок */
+
+.roulette-game,
+.roulette-modal-portal {
+  --rg-glass-bg: rgba(255, 255, 255, 0.06);
+  --rg-glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --rg-glass-border: rgba(255, 255, 255, 0.14);
+  --rg-glass-highlight: rgba(255, 255, 255, 0.22);
+  --rg-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --rg-accent: var(--mn-primary-solid, #2563eb);
+  --rg-primary: var(--mn-primary, linear-gradient(135deg, #2563eb, #38bdf8));
+  --rg-accent-soft: var(--mn-accent-soft, color-mix(in srgb, var(--rg-accent) 14%, transparent));
+}
+
+.mn-app--light .roulette-game,
+.mn-modal-backdrop--theme-light.roulette-modal-portal {
+  --rg-glass-bg: rgba(255, 255, 255, 0.72);
+  --rg-glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --rg-glass-border: rgba(15, 23, 42, 0.1);
+  --rg-glass-highlight: rgba(255, 255, 255, 0.95);
+  --rg-glass-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.roulette-game {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 0.35rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.roulette-game__panel[hidden] {
+  display: none !important;
+}
+
+.roulette-game__panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+/* —— Плавающая стеклянная капсула табов —— */
+.roulette-game__tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: var(--rg-glass-shadow), inset 0 1px 0 var(--rg-glass-highlight);
+}
+
+.roulette-game__tab {
+  flex: 1;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.68));
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.roulette-game__tab:active {
+  transform: scale(0.98);
+}
+
+.roulette-game__tab--active {
+  background: var(--rg-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--rg-accent) 32%, transparent);
+}
+
+/* —— Компактная стеклянная шапка-пилюля —— */
+.roulette-game__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.roulette-game__header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.roulette-game__title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rg-accent);
+  flex-shrink: 0;
+}
+
+.roulette-game__title-text {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.roulette-game__balance-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.roulette-game__balance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+  color: var(--mn-text, inherit);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.roulette-game__balance-num {
+  font-weight: 700;
+}
+
+.roulette-game__balance-word {
+  color: var(--mn-muted, rgba(248, 250, 252, 0.72));
+  font-weight: 500;
+}
+
+.roulette-game__help-circle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+  color: var(--mn-text, inherit);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.roulette-game__help-circle:active {
+  transform: scale(0.96);
+}
+
+.roulette-game__sub-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 16px;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+}
+
+.roulette-game__sub-picker-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.68));
+}
+
+.roulette-game__sub-select {
+  width: 100%;
+  min-height: 40px;
+}
+
+/* —— Сцена рулетки (case + wheel) —— */
+.roulette-game__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(320px, 50vh);
+  padding: 1.5rem 0.75rem 1rem;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: var(--rg-glass-shadow), inset 0 1px 0 var(--rg-glass-highlight);
+}
+
+.roulette-game__stage--case {
+  min-height: 0;
+  padding: 0.15rem 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.roulette-game__stage-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 50%,
+    color-mix(in srgb, var(--rg-accent) 24%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+/* —— CS-кейс визор в стиле Atmospheric Glass —— */
+.roulette-case {
+  position: relative;
+  width: 100%;
+  padding: 0.9rem 0;
+  --rc-accent: var(--rg-accent);
+}
+
+.roulette-case__backdrop-glow {
+  position: absolute;
+  inset: -6px 4%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 28px;
+  background: radial-gradient(
+    ellipse 70% 70% at 50% 50%,
+    color-mix(in srgb, var(--rc-accent) 28%, transparent) 0%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.roulette-case--spinning .roulette-case__backdrop-glow,
+.roulette-case--settled .roulette-case__backdrop-glow {
+  opacity: 1;
+}
+
+.roulette-case__frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid var(--rg-glass-border);
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--rg-glass-shadow), inset 0 1px 0 var(--rg-glass-highlight);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.roulette-case--spinning .roulette-case__frame,
+.roulette-case--settled .roulette-case__frame {
+  border-color: color-mix(in srgb, var(--rc-accent) 42%, var(--rg-glass-border));
+}
+
+.roulette-case__spotlight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 120px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 60% 80% at 50% 50%,
+    color-mix(in srgb, var(--rc-accent) 16%, transparent) 0%,
+    transparent 74%
+  );
+}
+
+/* Центральная стеклянная «линза»-рамка вместо перечёркивающей линии */
+.roulette-case__center-lens {
+  position: absolute;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--rc-accent) 68%, rgba(255, 255, 255, 0.55));
+  background: color-mix(in srgb, var(--rc-accent) 7%, transparent);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--rc-accent) 20%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.roulette-case__viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.7rem 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.roulette-case__track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.roulette-case__item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: 14px;
+  border: 1px solid var(--rg-glass-border);
+  background: var(--rg-glass-bg-strong);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+  box-sizing: border-box;
+  transition: transform 0.25s cubic-bezier(0.22, 1.2, 0.36, 1), border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.roulette-case__icon-ring {
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--rc-accent) 10%, var(--rg-glass-bg));
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+  color: var(--mn-text, #f8fafc);
+  transition: transform 0.25s cubic-bezier(0.22, 1.2, 0.36, 1), border-color 0.25s ease;
+}
+
+.roulette-case__icon-svg {
+  color: inherit;
+}
+
+.roulette-case__label {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--mn-text, inherit);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roulette-case__item--winner {
+  border-color: color-mix(in srgb, var(--rc-accent) 72%, rgba(255, 255, 255, 0.4));
+  background: color-mix(in srgb, var(--rc-accent) 14%, var(--rg-glass-bg-strong));
+}
+
+.roulette-case__item--winner .roulette-case__icon-ring {
+  border-color: color-mix(in srgb, var(--rc-accent) 65%, transparent);
+  background: color-mix(in srgb, var(--rc-accent) 18%, var(--rg-glass-bg));
+  color: var(--mn-text, #ffffff);
+}
+
+.roulette-case--settled .roulette-case__item:not(.roulette-case__item--winner) {
+  opacity: 0.72;
+}
+
+.roulette-case__pointer {
+  position: absolute;
+  left: 50%;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  margin-left: -7px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--rc-accent) 45%, transparent));
+  transition: transform 0.08s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.roulette-case__pointer--top {
+  top: 0.1rem;
+  border-top: 10px solid var(--rc-accent);
+}
+
+.roulette-case__pointer--bottom {
+  bottom: 0.1rem;
+  border-bottom: 10px solid var(--rc-accent);
+}
+
+.roulette-case--tick .roulette-case__pointer--top {
+  transform: translateY(2px);
+}
+
+.roulette-case--tick .roulette-case__pointer--bottom {
+  transform: translateY(-2px);
+}
+
+/* —— Режим колеса (uiMode === "wheel") в стиле Atmospheric Glass —— */
+.roulette-game__wheel-frame {
+  position: relative;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--rg-glass-bg-strong);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--rg-accent) 18%, transparent),
+    inset 0 1px 0 var(--rg-glass-highlight);
+  z-index: 1;
+}
+
+.roulette-game__rim-lights {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.roulette-game__rim-light {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--rim-angle, 0deg));
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+.roulette-game__rim-light::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--rg-accent) 55%, transparent);
+  opacity: 0.85;
+}
+
+.roulette-game__pointer-wrap {
+  position: absolute;
+  top: 0.5rem;
+  z-index: 6;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+  transition: transform 0.08s cubic-bezier(0.22, 1.2, 0.36, 1);
+  transform-origin: center top;
+}
+
+.roulette-game__pointer-wrap--tick {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+.roulette-game__pointer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.roulette-game__pointer-body {
+  width: 20px;
+  height: 26px;
+  background: var(--rg-primary);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  border-radius: 2px 2px 0 0;
+}
+
+.roulette-game__wheel {
+  position: relative;
+  width: min(252px, 72vw);
+  height: min(252px, 72vw);
+  border-radius: 50%;
+  border: 1.5px solid var(--rg-glass-highlight);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.28);
+  transition: transform 4s cubic-bezier(0.08, 0.82, 0.12, 1);
+  will-change: auto;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.roulette-game__wheel--spinning {
+  will-change: transform;
+}
+
+.roulette-game__wheel-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.26) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.roulette-game__spoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 50%;
+  margin-left: -0.5px;
+  margin-top: -50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.32), rgba(15, 23, 42, 0.2));
+  transform-origin: center bottom;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.roulette-game__wheel-cap {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.roulette-game__wheel-cap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--rg-primary);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--rg-accent) 40%, transparent),
+    0 6px 16px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.roulette-game__wheel-cap-icon {
+  color: #ffffff;
+}
+
+.roulette-game__label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  margin-left: -38px;
+  margin-top: -22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  text-align: center;
+  pointer-events: none;
+  transform-origin: center center;
+  z-index: 3;
+}
+
+.roulette-game__label-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
+  background: rgba(15, 23, 42, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.roulette-game__label-icon-svg {
+  color: #ffffff;
+  display: block;
+  flex-shrink: 0;
+}
+
+.roulette-game__label--winner {
+  z-index: 4;
+}
+
+.roulette-game__label--winner .roulette-game__label-icon-wrap {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.roulette-game__label-text {
+  display: block;
+  max-width: 74px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roulette-game__label--on-dark .roulette-game__label-text {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.roulette-game__label--on-light .roulette-game__label-text {
+  color: #0f172a;
+}
+
+.roulette-game__label-text--compact {
+  font-size: 0.58rem;
+  max-width: 68px;
+}
+
+/* —— Стеклянные уведомления и автопрокрутка —— */
+.roulette-glass-alert {
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--rg-glass-border);
+}
+
+.roulette-glass-alert--err {
+  background: color-mix(in srgb, #ef4444 14%, var(--rg-glass-bg));
+  border-color: color-mix(in srgb, #ef4444 36%, transparent);
+  color: #fca5a5;
+}
+
+.mn-app--light .roulette-glass-alert--err,
+.mn-modal-backdrop--theme-light .roulette-glass-alert--err {
+  color: #b91c1c;
+}
+
+.roulette-glass-alert--ok {
+  background: color-mix(in srgb, var(--rg-accent) 12%, var(--rg-glass-bg));
+  border-color: color-mix(in srgb, var(--rg-accent) 32%, transparent);
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__autospin-toast {
+  margin: 0;
+  text-align: center;
+}
+
+.roulette-game__autospin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+}
+
+.roulette-game__autospin-label {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__autospin-text .mn-muted {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+}
+
+/* —— Кнопки действий —— */
+.roulette-game__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.roulette-game__spin-btn {
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.roulette-game__no-tickets-hint {
+  margin: 0.1rem 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+/* —— Копилка ГБ (стеклянный цилиндр) —— */
+.roulette-piggy-wrap {
+  margin-top: 0.15rem;
+}
+
+.roulette-piggy {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border-radius: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: var(--rg-glass-shadow), inset 0 1px 0 var(--rg-glass-highlight);
+  overflow: hidden;
+  position: relative;
+}
+
+.roulette-piggy--ready {
+  border-color: color-mix(in srgb, var(--rg-accent) 48%, var(--rg-glass-border));
+}
+
+.roulette-piggy__visual {
+  position: relative;
+  width: 72px;
+  height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roulette-piggy__glow {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--rg-accent) 28%, transparent) 0%, transparent 72%);
+  filter: blur(8px);
+}
+
+.roulette-piggy__jar {
+  position: relative;
+  width: 60px;
+  height: 78px;
+  border-radius: 14px 14px 20px 20px;
+  background: var(--rg-glass-bg-strong);
+  border: 1px solid var(--rg-glass-highlight);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight), inset 0 -6px 14px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roulette-piggy__jar-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--rg-primary);
+  opacity: 0.72;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roulette-piggy__jar-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.roulette-piggy__jar-icon {
+  position: relative;
+  z-index: 1;
+  color: var(--mn-text, #f8fafc);
+  display: inline-flex;
+}
+
+.roulette-piggy__title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-piggy__hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.68));
+  line-height: 1.35;
+}
+
+.roulette-piggy__counter {
+  margin: 0.35rem 0 0;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-piggy__counter span {
+  font-size: 0.82rem;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.68));
+  font-weight: 500;
+}
+
+.roulette-piggy__progress {
+  margin-top: 0.4rem;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--rg-glass-bg-strong);
+  border: 1px solid var(--rg-glass-border);
+  overflow: hidden;
+}
+
+.roulette-piggy__progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--rg-primary);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roulette-piggy__exchange-btn {
+  margin-top: 0.55rem;
+  min-height: 40px;
+  font-size: 0.84rem;
+}
+
+/* —— Вкладка «Купить билеты» —— */
+.roulette-game__buy-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.roulette-game__tickets-card,
+.roulette-game__buy-balances--page,
+.roulette-game__buy-card {
+  border-radius: 20px;
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: var(--rg-glass-shadow), inset 0 1px 0 var(--rg-glass-highlight);
+  padding: 0.9rem 1rem;
+}
+
+.roulette-game__tickets-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__tickets-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roulette-game__buy-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.roulette-game__buy-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--mn-text, inherit);
+  letter-spacing: -0.015em;
+}
+
+.roulette-game__buy-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.roulette-game__buy-balances--page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.roulette-game__buy-balances--page p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mn-text, inherit);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.roulette-game__buy-cards--page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.roulette-game__buy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.roulette-game__buy-card-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--rg-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--rg-accent) 24%, transparent);
+  margin-bottom: 0.15rem;
+}
+
+.roulette-game__buy-card-line {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__buy-card-cost {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.roulette-game__buy-card-warn {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: #fca5a5;
+}
+
+.mn-app--light .roulette-game__buy-card-warn {
+  color: #b91c1c;
+}
+
+.roulette-game__buy-card-btn {
+  margin-top: auto;
+  min-height: 44px;
+  font-size: 0.84rem;
+}
+
+.roulette-game__help-pill {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--rg-glass-border);
+  background: var(--rg-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+  color: var(--mn-text, inherit);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* —— Все 5 модалок в едином стиле Atmospheric Glass bottom-sheet —— */
+.roulette-modal-portal.roulette-sheet-backdrop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: max(0.75rem, env(safe-area-inset-top, 0px)) 0.75rem
+    max(0.75rem, env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+
+.roulette-modal-portal .roulette-glass-sheet {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: min(calc(100% - 0.5rem), calc(100dvh - 1.5rem));
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--mn-card, #1e293b) 80%, transparent);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--rg-glass-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--rg-glass-highlight);
+  color: var(--mn-text, #f8fafc);
+  overflow: hidden;
+  animation: rouletteSheetIn 0.24s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.mn-modal-backdrop--theme-light.roulette-modal-portal .roulette-glass-sheet {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 20px 52px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+}
+
+@keyframes rouletteSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.roulette-glass-sheet .mn-sheet__handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--rg-glass-highlight);
+  margin: 0.55rem auto 0;
+  flex-shrink: 0;
+}
+
+.roulette-glass-sheet .mn-modal__head {
+  padding: 0.75rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--rg-glass-border);
+}
+
+.roulette-glass-sheet .mn-modal__head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-glass-close {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--rg-glass-border);
+  background: var(--rg-glass-bg-strong);
+  color: var(--mn-text, inherit);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.roulette-glass-sheet .mn-modal__body {
+  padding: 0.95rem 1.1rem;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.roulette-glass-sheet .mn-modal__foot {
+  padding: 0.85rem 1.1rem 1rem;
+  border-top: 1px solid var(--rg-glass-border);
+}
+
+.roulette-glass-sheet .mn-btn {
+  min-height: 44px;
+  border-radius: 14px;
+}
+
+.roulette-game__modal-text {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__history-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.roulette-game__history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.roulette-game__history li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--rg-glass-border);
+  border-radius: 14px;
+  background: var(--rg-glass-bg);
+}
+
+.roulette-game__history-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background: var(--rg-accent-soft);
+  color: var(--rg-accent);
+}
+
+.roulette-game__history-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__history-date {
+  font-size: 0.75rem;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.65));
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.roulette-game__buy-qty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.25rem 0 0.85rem;
+}
+
+.roulette-game__buy-qty-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+}
+
+.roulette-game__buy-qty-value {
+  min-width: 2.5rem;
+  text-align: center;
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__buy-cost {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__buy-balances {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: var(--rg-glass-bg);
+  border: 1px solid var(--rg-glass-border);
+}
+
+.roulette-game__buy-balances p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mn-text, inherit);
+}
+
+.roulette-game__buy-balance-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.roulette-game__buy-max {
+  font-size: 0.8rem;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.65));
+}
+
+.roulette-game__buy-success-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.roulette-game__buy-success-meta {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+}
+
+/* Модалка результата прокрута (winModal) */
+.roulette-game__win-sheet-glow {
+  position: absolute;
+  inset: -35% -15% auto;
+  height: 50%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--rg-accent) 26%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.roulette-game__win-sheet--lose .roulette-game__win-sheet-glow {
+  background: radial-gradient(ellipse at center, rgba(148, 163, 184, 0.18) 0%, transparent 70%);
+}
+
+.roulette-game__win-sheet-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.35rem 0.95rem 0;
+}
+
+.roulette-game__win-sheet-body {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0.25rem 1.25rem 1.1rem;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.roulette-game__win-icon-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 20px;
+  background: var(--rg-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--rg-accent) 36%, var(--rg-glass-border));
+  box-shadow: inset 0 1px 0 var(--rg-glass-highlight);
+  color: var(--rg-accent);
+}
+
+.roulette-game__win-sheet--lose .roulette-game__win-icon-ring {
+  background: var(--rg-glass-bg-strong);
+  border-color: var(--rg-glass-border);
+  color: var(--mn-muted, #94a3b8);
+}
+
+.roulette-game__win-heading {
+  margin: 0 0 0.35rem;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.roulette-game__win-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.85rem;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.72));
+}
+
+.roulette-game__win-prize {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.roulette-game__win-prize--big {
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.roulette-game__win-sub {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--mn-muted, rgba(248, 250, 252, 0.72));
+}
+
+.roulette-game__win-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 1.1rem 1.05rem;
+  border-top: 1px solid var(--rg-glass-border);
+}
+
+.roulette-game__win-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@media (max-width: 380px) {
+  .roulette-piggy {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .roulette-piggy__visual {
+    margin: 0 auto;
+  }
+
+  .roulette-game__buy-cards--page {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 700px) {
+  .roulette-game__wheel {
+    width: min(220px, 68vw);
+    height: min(220px, 68vw);
+  }
+
+  .roulette-game__stage {
+    min-height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roulette-modal-portal .roulette-glass-sheet {
+    animation: none;
+  }
+}

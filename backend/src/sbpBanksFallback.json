@@ -1,0 +1,1370 @@
+{
+  "fetched_at": "2026-10-12T00:00:00.000Z",
+  "banks": [
+    {
+      "id": "bank100000000315",
+      "name": "Qplus (ЕВРОАЛЬЯНС Банк)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000315.png",
+      "schema": "bank100000000315",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000095",
+      "name": "АБ РОССИЯ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000095.png",
+      "schema": "bank100000000095",
+      "packageName": "ru.artsofte.russiafl"
+    },
+    {
+      "id": "bank100000000258",
+      "name": "АИКБ Енисейский объединенный банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000258.png",
+      "schema": "bank100000000258",
+      "packageName": "ru.ftc.faktura.united"
+    },
+    {
+      "id": "bank100000000006",
+      "name": "АК БАРС БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000006.png",
+      "schema": "bank100000000006",
+      "packageName": "ru.akbars.mobile"
+    },
+    {
+      "id": "bank100000000028",
+      "name": "АКБ АВАНГАРД",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000028.png",
+      "schema": "bank100000000028",
+      "packageName": "ru.avangard.sbp_client"
+    },
+    {
+      "id": "bank100000000047",
+      "name": "АКБ Абсолют Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000047.png",
+      "schema": "bank100000000047",
+      "packageName": "ru.ftc.faktura.absolutbank"
+    },
+    {
+      "id": "bank100000000113",
+      "name": "АКБ Алеф-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000113.png",
+      "schema": "bank100000000113",
+      "packageName": "ru.ftc.faktura.alefbank"
+    },
+    {
+      "id": "bank100000000080",
+      "name": "АКБ Алмазэргиэнбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000080.png",
+      "schema": "bank100000000080",
+      "packageName": "ru.albank.online.aebit"
+    },
+    {
+      "id": "bank100000000235",
+      "name": "АКБ Держава",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000235.png",
+      "schema": "bank100000000235",
+      "packageName": "ru.ftc.faktura.derzhava"
+    },
+    {
+      "id": "bank100000000167",
+      "name": "АКБ ЕВРОФИНАНС МОСНАРБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000167.png",
+      "schema": "bank100000000167",
+      "packageName": "com.bifit.mobile.citizen.efbank"
+    },
+    {
+      "id": "bank100000000245",
+      "name": "АКБ Ланта-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000245.png",
+      "schema": "bank100000000245",
+      "packageName": "ru.ftc.faktura.lanta"
+    },
+    {
+      "id": "bank100000000203",
+      "name": "АКБ МЕЖДУНАРОДНЫЙ ФИНАНСОВЫЙ КЛУБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000203.png",
+      "schema": "bank100000000203",
+      "packageName": "ru.ftc.faktura.mfkbank"
+    },
+    {
+      "id": "bank100000000184",
+      "name": "АКБ НРБанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000184.png",
+      "schema": "bank100000000184",
+      "packageName": "com.bifit.nrb"
+    },
+    {
+      "id": "bank100000000226",
+      "name": "АКБ Приморье",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000226.png",
+      "schema": "bank100000000226",
+      "packageName": "ru.ftc.faktura.multibank"
+    },
+    {
+      "id": "bank100000000200",
+      "name": "АКБ СЛАВИЯ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000200.png",
+      "schema": "bank100000000200",
+      "packageName": "com.isimplelab.ionic.slavia.prod"
+    },
+    {
+      "id": "bank100000000230",
+      "name": "АКБ Солид",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000230.png",
+      "schema": "bank100000000230",
+      "packageName": "ru.ftc.faktura.solidbank"
+    },
+    {
+      "id": "bank100000000175",
+      "name": "АКБ ТЕНДЕР-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000175.png",
+      "schema": "bank100000000175",
+      "packageName": "com.bifit.mobile.citizen.tenderbank"
+    },
+    {
+      "id": "bank100000000197",
+      "name": "АКБ Трансстройбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000197.png",
+      "schema": "bank100000000197",
+      "packageName": "com.intervale.sbp.atlas"
+    },
+    {
+      "id": "bank100000000217",
+      "name": "АКБ ФОРА-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000217.png",
+      "schema": "bank100000000217",
+      "packageName": "ru.briginvest.sense"
+    },
+    {
+      "id": "bank100000000081",
+      "name": "АКБ Форштадт",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000081.png",
+      "schema": "bank100000000081",
+      "packageName": "ru.ftc.faktura.forshtadt"
+    },
+    {
+      "id": "bank100000000159",
+      "name": "АКБ Энергобанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000159.png",
+      "schema": "bank100000000159",
+      "packageName": "com.energobank.digital"
+    },
+    {
+      "id": "bank100000000107",
+      "name": "АКИБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000107.png",
+      "schema": "bank100000000107",
+      "packageName": "ru.ftc.faktura.akibank"
+    },
+    {
+      "id": "bank100000000008",
+      "name": "АЛЬФА-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000008.png",
+      "schema": "bank100000000008",
+      "packageName": "ru.alfabank.mobile.android"
+    },
+    {
+      "id": "bank110000000288",
+      "name": "Авито Кошелек (Банк Пэйджин)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank110000000288.png",
+      "schema": "bank110000000288",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000181",
+      "name": "Автоторгбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000181.png",
+      "schema": "bank100000000181",
+      "packageName": "com.bifit.atbbank"
+    },
+    {
+      "id": "bank100000000108",
+      "name": "Азиатско-Тихоокеанский Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000108.png",
+      "schema": "bank100000000108",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000306",
+      "name": "БАЛАКОВО-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000306.png",
+      "schema": "bank100000000306",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000234",
+      "name": "БАНК МОСКВА-СИТИ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000234.png",
+      "schema": "bank100000000234",
+      "packageName": "com.bifit.mobile.citizen.MCBank"
+    },
+    {
+      "id": "bank100000000314",
+      "name": "БАНК МСКБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000314.png",
+      "schema": "bank100000000314",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000124",
+      "name": "БАНК ОРЕНБУРГ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000124.png",
+      "schema": "bank100000000124",
+      "packageName": "ru.ftc.faktura.orbank"
+    },
+    {
+      "id": "bank100000000091",
+      "name": "БАНК СНГБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000091.png",
+      "schema": "bank100000000091",
+      "packageName": "ru.sngb.dbo.client.android"
+    },
+    {
+      "id": "bank100000000026",
+      "name": "БАНК УРАЛСИБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000026.png",
+      "schema": "bank100000000026",
+      "packageName": "ru.bankuralsib.mb.android"
+    },
+    {
+      "id": "bank100000000133",
+      "name": "ББР Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000133.png",
+      "schema": "bank100000000133",
+      "packageName": "com.bifit.mobile.private.bbr"
+    },
+    {
+      "id": "bank100000000041",
+      "name": "БКС Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000041.png",
+      "schema": "bank100000000041",
+      "packageName": "ru.bcs.bcsbank"
+    },
+    {
+      "id": "bank100000000143",
+      "name": "Банк 131",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000143.png",
+      "schema": "bank100000000143",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000211",
+      "name": "Банк АЛЕКСАНДРОВСКИЙ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000211.png",
+      "schema": "bank100000000211",
+      "packageName": "ru.ftc.faktura.alexbank"
+    },
+    {
+      "id": "bank100000000154",
+      "name": "Банк Аверс",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000154.png",
+      "schema": "bank100000000154",
+      "packageName": "com.bssys.aversretail"
+    },
+    {
+      "id": "bank100000000102",
+      "name": "Банк Агророс",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000102.png",
+      "schema": "bank100000000102",
+      "packageName": "ru.ftc.faktura.agroros"
+    },
+    {
+      "id": "bank100000000135",
+      "name": "Банк Акцепт",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000135.png",
+      "schema": "bank100000000135",
+      "packageName": "ru.ftc.faktura.akcept"
+    },
+    {
+      "id": "bank100000000260",
+      "name": "Банк БЖФ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000260.png",
+      "schema": "bank100000000260",
+      "packageName": "ru.ftc.faktura.bgfbank"
+    },
+    {
+      "id": "bank100000000049",
+      "name": "Банк ВБРР",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000049.png",
+      "schema": "bank100000000049",
+      "packageName": "com.bssys.vbrrretail"
+    },
+    {
+      "id": "bank110000000005",
+      "name": "Банк ВТБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000005.png",
+      "schema": "bank110000000005",
+      "packageName": "ru.vtb24.mobilebanking.android"
+    },
+    {
+      "id": "bank100000000153",
+      "name": "Банк Венец",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000153.png",
+      "schema": "bank100000000153",
+      "packageName": "ru.ftc.faktura.venetsbank"
+    },
+    {
+      "id": "bank100000000307",
+      "name": "Банк Глобус",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000307.png",
+      "schema": "bank100000000307",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000051",
+      "name": "Банк ДАЛЕНА",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000051.png",
+      "schema": "bank100000000051",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000082",
+      "name": "Банк ДОМ.РФ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000082.png",
+      "schema": "bank100000000082",
+      "packageName": "com.bssys.roscapretail"
+    },
+    {
+      "id": "bank100000000045",
+      "name": "Банк ЗЕНИТ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000045.png",
+      "schema": "bank100000000045",
+      "packageName": "ru.zenit.android"
+    },
+    {
+      "id": "bank100000000205",
+      "name": "Банк Заречье",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000205.png",
+      "schema": "bank100000000205",
+      "packageName": "com.bifit.mobile.citizen.zarech"
+    },
+    {
+      "id": "bank100000000236",
+      "name": "Банк ИПБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000236.png",
+      "schema": "bank100000000236",
+      "packageName": "ru.ipb.ubsmobile"
+    },
+    {
+      "id": "bank100000000158",
+      "name": "Банк ИТУРУП",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000158.png",
+      "schema": "bank100000000158",
+      "packageName": "ru.ftc.faktura.iturup"
+    },
+    {
+      "id": "bank100000000170",
+      "name": "Банк Интеза",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000170.png",
+      "schema": "bank100000000170",
+      "packageName": "ru.ftc.faktura.intesabank"
+    },
+    {
+      "id": "bank100000000201",
+      "name": "Банк Кремлевский",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000201.png",
+      "schema": "bank100000000201",
+      "packageName": "ru.ftc.faktura.kremlevskiy"
+    },
+    {
+      "id": "bank100000000254",
+      "name": "Банк Кузнецкий",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000254.png",
+      "schema": "bank100000000254",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000052",
+      "name": "Банк Левобережный",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000052.png",
+      "schema": "bank100000000052",
+      "packageName": "ru.ftc.faktura.nskbl"
+    },
+    {
+      "id": "bank100000000192",
+      "name": "Банк МБА-МОСКВА",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000192.png",
+      "schema": "bank100000000192",
+      "packageName": "ru.ibam.retailmobile"
+    },
+    {
+      "id": "bank100000000177",
+      "name": "Банк НОВИКОМ (НОВИКОМБАНК)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000177.png",
+      "schema": "bank100000000177",
+      "packageName": "com.bssys.novikomretail"
+    },
+    {
+      "id": "bank100000000243",
+      "name": "Банк Национальный стандарт",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000243.png",
+      "schema": "bank100000000243",
+      "packageName": "ru.ftc.faktura.nsbank"
+    },
+    {
+      "id": "bank100000000182",
+      "name": "Банк Объединенный капитал",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000182.png",
+      "schema": "bank100000000182",
+      "packageName": "com.bifit.mobile.citizen.okbank"
+    },
+    {
+      "id": "bank100000000010",
+      "name": "Банк ПСБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000010.png",
+      "schema": "bank100000000010",
+      "packageName": "logo.com.mbanking"
+    },
+    {
+      "id": "bank100000000087",
+      "name": "Банк ПСКБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000087.png",
+      "schema": "bank100000000087",
+      "packageName": "ru.ftc.faktura.pskb"
+    },
+    {
+      "id": "bank100000000288",
+      "name": "Банк Пэйджин",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000288.png",
+      "schema": "bank100000000288",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000187",
+      "name": "Банк РЕСО Кредит",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000187.png",
+      "schema": "bank100000000187",
+      "packageName": "ru.ftc.faktura.resokreditbank"
+    },
+    {
+      "id": "bank100000000298",
+      "name": "Банк РСИ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000298.png",
+      "schema": "bank100000000298",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000172",
+      "name": "Банк Развитие-Столица",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000172.png",
+      "schema": "bank100000000172",
+      "packageName": "ru.ftc.faktura.razvitiestolica"
+    },
+    {
+      "id": "bank100000000014",
+      "name": "Банк Русский Стандарт",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000014.png",
+      "schema": "bank100000000014",
+      "packageName": "ru.simpls.brs2.mobbank"
+    },
+    {
+      "id": "bank100000000029",
+      "name": "Банк Санкт-Петербург (БСПБ)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000029.png",
+      "schema": "bank100000000029",
+      "packageName": "ru.bspb"
+    },
+    {
+      "id": "bank100000000126",
+      "name": "Банк Саратов",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000126.png",
+      "schema": "bank100000000126",
+      "packageName": "ru.ftc.faktura.banksaratov"
+    },
+    {
+      "id": "bank100000000003",
+      "name": "Банк Синара",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000003.png",
+      "schema": "bank100000000003",
+      "packageName": "ru.skbbank.ib"
+    },
+    {
+      "id": "bank100000000267",
+      "name": "Банк Ставр",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000267.png",
+      "schema": "bank100000000267",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000284",
+      "name": "Банк Точка",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000284.png",
+      "schema": "bank100000000284",
+      "packageName": "ru.zhuck.webapp"
+    },
+    {
+      "id": "bank100000000040",
+      "name": "Банк ФИНАМ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000040.png",
+      "schema": "bank100000000040",
+      "packageName": "ru.finambank.app"
+    },
+    {
+      "id": "bank100000000216",
+      "name": "Банк Финсервис",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000216.png",
+      "schema": "bank100000000216",
+      "packageName": "com.finservice.mobile"
+    },
+    {
+      "id": "bank100000000269",
+      "name": "Банк ЧБРР",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000269.png",
+      "schema": "bank100000000269",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000053",
+      "name": "Бланк банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000053.png",
+      "schema": "bank100000000053",
+      "packageName": "ru.ftc.faktura.vesta"
+    },
+    {
+      "id": "bank100000000092",
+      "name": "БыстроБанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000092.png",
+      "schema": "bank100000000092",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000259",
+      "name": "ВБ Банк (Вайлдберриз банк)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000259.png",
+      "schema": "bank100000000259",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000058",
+      "name": "ВЛАДБИЗНЕСБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000058.png",
+      "schema": "bank100000000058",
+      "packageName": "ru.ftc.faktura.vlbb"
+    },
+    {
+      "id": "bank100000000037",
+      "name": "ГЕНБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000037.png",
+      "schema": "bank100000000037",
+      "packageName": "com.mmonline.mobile"
+    },
+    {
+      "id": "bank100000000149",
+      "name": "ГУТА-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000149.png",
+      "schema": "bank100000000149",
+      "packageName": "com.bssys.gutaretail"
+    },
+    {
+      "id": "bank100000000001",
+      "name": "Газпромбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000001.png",
+      "schema": "bank100000000001",
+      "packageName": "ru.gazprombank.android.mobilebank.app"
+    },
+    {
+      "id": "bank100000000183",
+      "name": "Газтрансбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000183.png",
+      "schema": "bank100000000183",
+      "packageName": "ru.ftc.faktura.gaztransbank"
+    },
+    {
+      "id": "bank100000000043",
+      "name": "Газэнергобанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000043.png",
+      "schema": "bank100000000043",
+      "packageName": "ru.gebank.ib"
+    },
+    {
+      "id": "bank100000000070",
+      "name": "Датабанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000070.png",
+      "schema": "bank100000000070",
+      "packageName": "com.mifors.izhcombank"
+    },
+    {
+      "id": "bank100000000295",
+      "name": "ЖИВАГО БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000295.png",
+      "schema": "bank100000000295",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000122",
+      "name": "ИК Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000122.png",
+      "schema": "bank100000000122",
+      "packageName": "com.bifit.mobile.citizen.icbru"
+    },
+    {
+      "id": "bank100000000293",
+      "name": "ИКБР ЯРИНТЕРБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000293.png",
+      "schema": "bank100000000293",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000199",
+      "name": "ИШБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000199.png",
+      "schema": "bank100000000199",
+      "packageName": "com.bifit.pmobile.isbank"
+    },
+    {
+      "id": "bank100000000196",
+      "name": "Инбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000196.png",
+      "schema": "bank100000000196",
+      "packageName": "com.inbank.mobilebank"
+    },
+    {
+      "id": "bank100000000078",
+      "name": "Инго Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000078.png",
+      "schema": "bank100000000078",
+      "packageName": "com.banksoyuz.artsofte"
+    },
+    {
+      "id": "bank100000000118",
+      "name": "КБ АГРОПРОМКРЕДИТ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000118.png",
+      "schema": "bank100000000118",
+      "packageName": "ru.ftc.faktura.agropromkredit"
+    },
+    {
+      "id": "bank100000000129",
+      "name": "КБ АРЕСБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000129.png",
+      "schema": "bank100000000129",
+      "packageName": "ru.ftc.faktura.multibank"
+    },
+    {
+      "id": "bank100000000248",
+      "name": "КБ ВНЕШФИНБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000248.png",
+      "schema": "bank100000000248",
+      "packageName": "com.bifit.vfbank"
+    },
+    {
+      "id": "bank100000000270",
+      "name": "КБ Долинск",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000270.png",
+      "schema": "bank100000000270",
+      "packageName": "ru.ftc.faktura.dolinsk"
+    },
+    {
+      "id": "bank100000000212",
+      "name": "КБ Крокус-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000212.png",
+      "schema": "bank100000000212",
+      "packageName": "ru.krk.ubsmobile"
+    },
+    {
+      "id": "bank100000000050",
+      "name": "КБ Кубань Кредит",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000050.png",
+      "schema": "bank100000000050",
+      "packageName": "com.isimplelab.ibank.kubankredit"
+    },
+    {
+      "id": "bank100000000161",
+      "name": "КБ ЛОКО-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000161.png",
+      "schema": "bank100000000161",
+      "packageName": "com.idamobile.android.LockoBank"
+    },
+    {
+      "id": "bank100000000099",
+      "name": "КБ Модульбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000099.png",
+      "schema": "bank100000000099",
+      "packageName": "ru.ftc.faktura.multibank"
+    },
+    {
+      "id": "bank100000000110",
+      "name": "КБ Москоммерцбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000110.png",
+      "schema": "bank100000000110",
+      "packageName": "com.bifit.mobile.citizen.moskb"
+    },
+    {
+      "id": "bank100000000067",
+      "name": "КБ Новый век",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000067.png",
+      "schema": "bank100000000067",
+      "packageName": "com.isimplelab.ionic.standart"
+    },
+    {
+      "id": "bank100000000103",
+      "name": "КБ Пойдём!",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000103.png",
+      "schema": "bank100000000103",
+      "packageName": "com.openwaygroup.ic.panda.poidem"
+    },
+    {
+      "id": "bank100000000194",
+      "name": "КБ РУСНАРБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000194.png",
+      "schema": "bank100000000194",
+      "packageName": "ru.rusnarbank.correqts.retail"
+    },
+    {
+      "id": "bank100000000098",
+      "name": "КБ РостФинанс",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000098.png",
+      "schema": "bank100000000098",
+      "packageName": "ru.ftc.faktura.rostfinance"
+    },
+    {
+      "id": "bank100000000148",
+      "name": "КБ СИНКО-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000148.png",
+      "schema": "bank100000000148",
+      "packageName": "com.intervale.sbp.atlas"
+    },
+    {
+      "id": "bank100000000193",
+      "name": "КБ СТРОЙЛЕСБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000193.png",
+      "schema": "bank100000000193",
+      "packageName": "com.bssys.stroylesretail"
+    },
+    {
+      "id": "bank100000000121",
+      "name": "КБ Солидарность",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000121.png",
+      "schema": "bank100000000121",
+      "packageName": "com.isimplelab.ibank.solidarnost"
+    },
+    {
+      "id": "bank100000000031",
+      "name": "КБ УБРиР",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000031.png",
+      "schema": "bank100000000031",
+      "packageName": "cb.ibank"
+    },
+    {
+      "id": "bank100000000056",
+      "name": "КБ Хлынов",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000056.png",
+      "schema": "bank100000000056",
+      "packageName": "ru.bank_hlynov.xbank"
+    },
+    {
+      "id": "bank100000000059",
+      "name": "КБ Центр-инвест",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000059.png",
+      "schema": "bank100000000059",
+      "packageName": "ru.centrinvest.mobilebanking2018"
+    },
+    {
+      "id": "bank100000000139",
+      "name": "КБ ЭНЕРГОТРАНСБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000139.png",
+      "schema": "bank100000000139",
+      "packageName": "ru.ftc.faktura.etbank"
+    },
+    {
+      "id": "bank100000000042",
+      "name": "КБ ЮНИСТРИМ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000042.png",
+      "schema": "bank100000000042",
+      "packageName": "com.ltech.unistream"
+    },
+    {
+      "id": "bank100000000191",
+      "name": "КБЭР Банк Казани",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000191.png",
+      "schema": "bank100000000191",
+      "packageName": "com.isimplelab.ionic.kazan.fl"
+    },
+    {
+      "id": "bank100000000146",
+      "name": "КОШЕЛЕВ-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000146.png",
+      "schema": "bank100000000146",
+      "packageName": "com.bifit.mobile.citizen.kbnk"
+    },
+    {
+      "id": "bank100000000090",
+      "name": "Контур.Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000090.png",
+      "schema": "bank100000000090",
+      "packageName": "ru.emb.android"
+    },
+    {
+      "id": "bank100000000027",
+      "name": "Кредит Европа Банк (Россия)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000027.png",
+      "schema": "bank100000000027",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000064",
+      "name": "Кредит Урал Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000064.png",
+      "schema": "bank100000000064",
+      "packageName": "com.credituralbank.CUBmobilenew"
+    },
+    {
+      "id": "bank100000000180",
+      "name": "Кубаньторгбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000180.png",
+      "schema": "bank100000000180",
+      "packageName": "ru.isfront.android.kt"
+    },
+    {
+      "id": "bank100000000195",
+      "name": "Кузнецкбизнесбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000195.png",
+      "schema": "bank100000000195",
+      "packageName": "ru.ftc.faktura.kbb"
+    },
+    {
+      "id": "bank100000000140",
+      "name": "МБ Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000140.png",
+      "schema": "bank100000000140",
+      "packageName": "com.bifit.mobile.citizen.mbb"
+    },
+    {
+      "id": "bank110000000299",
+      "name": "МБ РУС Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank110000000299.png",
+      "schema": "bank110000000299",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000136",
+      "name": "МЕТКОМБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000136.png",
+      "schema": "bank100000000136",
+      "packageName": "com.metkombank.mobile"
+    },
+    {
+      "id": "bank100000000171",
+      "name": "МОРСКОЙ БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000171.png",
+      "schema": "bank100000000171",
+      "packageName": "ru.ftc.faktura.maritimebank"
+    },
+    {
+      "id": "bank100000000025",
+      "name": "МОСКОВСКИЙ КРЕДИТНЫЙ БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000025.png",
+      "schema": "bank100000000025",
+      "packageName": "ru.mkb.mobile"
+    },
+    {
+      "id": "bank100000000176",
+      "name": "МОСКОМБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000176.png",
+      "schema": "bank100000000176",
+      "packageName": "ru.ftc.faktura.moscombank"
+    },
+    {
+      "id": "bank100000000169",
+      "name": "МП Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000169.png",
+      "schema": "bank100000000169",
+      "packageName": "ru.ftc.faktura.multibank"
+    },
+    {
+      "id": "bank100000000229",
+      "name": "МС Банк Рус",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000229.png",
+      "schema": "bank100000000229",
+      "packageName": "ru.mcbankrus.MCBankRus"
+    },
+    {
+      "id": "bank100000000289",
+      "name": "МТС Деньги (ЭКСИ Банк)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000289.png",
+      "schema": "bank100000000289",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000017",
+      "name": "МТС-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000017.png",
+      "schema": "bank100000000017",
+      "packageName": "ru.mts.money"
+    },
+    {
+      "id": "bank100000000046",
+      "name": "Металлинвестбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000046.png",
+      "schema": "bank100000000046",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000134",
+      "name": "НБД-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000134.png",
+      "schema": "bank100000000134",
+      "packageName": "ru.nbd.android"
+    },
+    {
+      "id": "bank100000000115",
+      "name": "НИКО-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000115.png",
+      "schema": "bank100000000115",
+      "packageName": "ru.ftc.faktura.multibank"
+    },
+    {
+      "id": "bank100000000233",
+      "name": "НК Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000233.png",
+      "schema": "bank100000000233",
+      "packageName": "com.bifit.mobile.citizen.nkbank"
+    },
+    {
+      "id": "bank100000000271",
+      "name": "НКО Мобильная карта",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000271.png",
+      "schema": "bank100000000271",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000022",
+      "name": "НКО ЮМани",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000022.png",
+      "schema": "bank100000000022",
+      "packageName": "ru.yoo.money"
+    },
+    {
+      "id": "bank100000000062",
+      "name": "НОКССБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000062.png",
+      "schema": "bank100000000062",
+      "packageName": "ru.ftc.faktura.nokss"
+    },
+    {
+      "id": "bank100000000313",
+      "name": "НООСФЕРА",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000313.png",
+      "schema": "bank100000000313",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000071",
+      "name": "НС Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000071.png",
+      "schema": "bank100000000071",
+      "packageName": "ru.ftc.faktura.ns"
+    },
+    {
+      "id": "bank100000000185",
+      "name": "Нацинвестпромбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000185.png",
+      "schema": "bank100000000185",
+      "packageName": "ru.ftc.faktura.nipbank"
+    },
+    {
+      "id": "bank100000000202",
+      "name": "Норвик Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000202.png",
+      "schema": "bank100000000202",
+      "packageName": "ru.vtkbank.android"
+    },
+    {
+      "id": "bank100000000018",
+      "name": "ОТП Банк (OTP Bank)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000018.png",
+      "schema": "bank100000000018",
+      "packageName": "ru.otpbank.mobile"
+    },
+    {
+      "id": "bank100000000273",
+      "name": "Озон Банк (Ozon)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000273.png",
+      "schema": "bank100000000273",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000294",
+      "name": "ПЕРВОУРАЛЬСКБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000294.png",
+      "schema": "bank100000000294",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000086",
+      "name": "ПНКО ЭЛПЛАТ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000086.png",
+      "schema": "bank100000000086",
+      "packageName": "ru.elplat.elplat2"
+    },
+    {
+      "id": "bank100000000137",
+      "name": "Первый Дортрансбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000137.png",
+      "schema": "bank100000000137",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000174",
+      "name": "Первый Инвестиционный Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000174.png",
+      "schema": "bank100000000174",
+      "packageName": "ru.ftc.faktura.finbank"
+    },
+    {
+      "id": "bank100000000296",
+      "name": "Плайт",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000296.png",
+      "schema": "bank100000000296",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000228",
+      "name": "Прио-Внешторгбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000228.png",
+      "schema": "bank100000000228",
+      "packageName": "com.priobank.prio"
+    },
+    {
+      "id": "bank100000000117",
+      "name": "ПроБанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000117.png",
+      "schema": "bank100000000117",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000285",
+      "name": "Промсельхозбанк (PayinRussia/Плати в России)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000285.png",
+      "schema": "bank100000000285",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000232",
+      "name": "РЕАЛИСТ БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000232.png",
+      "schema": "bank100000000232",
+      "packageName": "ru.ftc.faktura.baikalinvestbank"
+    },
+    {
+      "id": "bank100000000301",
+      "name": "РОКЕТБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000301.png",
+      "schema": "bank100000000301",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000020",
+      "name": "РСХБ",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000020.png",
+      "schema": "bank100000000020",
+      "packageName": "ru.rshb.dbo"
+    },
+    {
+      "id": "bank100000000007",
+      "name": "Райффайзен Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000007.png",
+      "schema": "bank100000000007",
+      "packageName": "ru.raiffeisennews"
+    },
+    {
+      "id": "bank100000000032",
+      "name": "Ренессанс Банк (Ренессанс Кредит)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000032.png",
+      "schema": "bank100000000032",
+      "packageName": "cz.bsc.rc"
+    },
+    {
+      "id": "bank100000000084",
+      "name": "РосДорБанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000084.png",
+      "schema": "bank100000000084",
+      "packageName": "ru.rosdorbank.physical"
+    },
+    {
+      "id": "bank100000000263",
+      "name": "Роял Кредит Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000263.png",
+      "schema": "bank100000000263",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000165",
+      "name": "Русьуниверсалбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000165.png",
+      "schema": "bank100000000165",
+      "packageName": "ru.rubank.ubsmobile"
+    },
+    {
+      "id": "bank100000000069",
+      "name": "СДМ-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000069.png",
+      "schema": "bank100000000069",
+      "packageName": "ru.ftc.faktura.sdm"
+    },
+    {
+      "id": "bank100000000166",
+      "name": "СИБСОЦБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000166.png",
+      "schema": "bank100000000166",
+      "packageName": "ru.ftc.faktura.multibank"
+    },
+    {
+      "id": "bank100000000088",
+      "name": "СКБ Приморья Примсоцбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000088.png",
+      "schema": "bank100000000088",
+      "packageName": "ru.ftc.faktura.primsoc"
+    },
+    {
+      "id": "bank100000000223",
+      "name": "СОЦИУМ-БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000223.png",
+      "schema": "bank100000000223",
+      "packageName": "com.intervale.sbp.atlas"
+    },
+    {
+      "id": "bank100000000111",
+      "name": "Сбербанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000111.png",
+      "schema": "bank100000000111",
+      "packageName": "ru.sberbankmobile"
+    },
+    {
+      "id": "bank100000000219",
+      "name": "Севергазбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000219.png",
+      "schema": "bank100000000219",
+      "packageName": "com.bpc.crossplatform_trading.bpc_trading"
+    },
+    {
+      "id": "bank100000000208",
+      "name": "Северный Народный Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000208.png",
+      "schema": "bank100000000208",
+      "packageName": "com.snb.online"
+    },
+    {
+      "id": "bank100000000163",
+      "name": "Снежинский",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000163.png",
+      "schema": "bank100000000163",
+      "packageName": "com.compassplus.mobicash.customer"
+    },
+    {
+      "id": "bank100000000013",
+      "name": "Совкомбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000013.png",
+      "schema": "bank100000000013",
+      "packageName": "ru.sovcomcard.halva.v1"
+    },
+    {
+      "id": "bank100000000004",
+      "name": "Т-Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000004.png",
+      "schema": "bank100000000004",
+      "packageName": "com.idamob.tinkoff.android"
+    },
+    {
+      "id": "bank120000000288",
+      "name": "Т2 card (Банк Пэйджин)",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank120000000288.png",
+      "schema": "bank120000000288",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000189",
+      "name": "ТАТСОЦБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000189.png",
+      "schema": "bank100000000189",
+      "packageName": "com.tatsotsbank.dbomobile"
+    },
+    {
+      "id": "bank100000000034",
+      "name": "ТКБ БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000034.png",
+      "schema": "bank100000000034",
+      "packageName": "ru.ftc.faktura.tkbbank"
+    },
+    {
+      "id": "bank100000000144",
+      "name": "Тимер Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000144.png",
+      "schema": "bank100000000144",
+      "packageName": "com.timerbank.retail"
+    },
+    {
+      "id": "bank100000000138",
+      "name": "Тойота Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000138.png",
+      "schema": "bank100000000138",
+      "packageName": "com.isimplelab.ibank.toyota"
+    },
+    {
+      "id": "bank100000000152",
+      "name": "Тольяттихимбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000152.png",
+      "schema": "bank100000000152",
+      "packageName": "com.bifit.mobile.citizen.thbank"
+    },
+    {
+      "id": "bank100000000206",
+      "name": "Томскпромстройбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000206.png",
+      "schema": "bank100000000206",
+      "packageName": "ru.ftc.faktura.multibank"
+    },
+    {
+      "id": "bank100000000225",
+      "name": "УКБ Белгородсоцбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000225.png",
+      "schema": "bank100000000225",
+      "packageName": "com.bifit.mobile.citizen.belsocbank"
+    },
+    {
+      "id": "bank100000000222",
+      "name": "УКБ Новобанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000222.png",
+      "schema": "bank100000000222",
+      "packageName": "ru.ftc.faktura.novobank"
+    },
+    {
+      "id": "bank100000000142",
+      "name": "УРАЛПРОМБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000142.png",
+      "schema": "bank100000000142",
+      "packageName": "ru.uralprombank.mobilebanknew.googleplay"
+    },
+    {
+      "id": "bank100000000093",
+      "name": "Углеметбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000093.png",
+      "schema": "bank100000000093",
+      "packageName": "com.isimplelab.isimpleceo.uglemet"
+    },
+    {
+      "id": "bank100000000151",
+      "name": "Урал ФД",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000151.png",
+      "schema": "bank100000000151",
+      "packageName": "com.bssys.uralfdretail"
+    },
+    {
+      "id": "bank100000000096",
+      "name": "Уралфинанс",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000096.png",
+      "schema": "bank100000000096",
+      "packageName": "com.isimplelab.isimplemobile.payjet"
+    },
+    {
+      "id": "bank100000000278",
+      "name": "ФИНСТАР БАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000278.png",
+      "schema": "bank100000000278",
+      "packageName": "ru.ftc.faktura.siab"
+    },
+    {
+      "id": "bank100000000272",
+      "name": "Хайс Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000272.png",
+      "schema": "bank100000000272",
+      "packageName": "com.hicebank.android"
+    },
+    {
+      "id": "bank100000000127",
+      "name": "Хакасский муниципальный банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000127.png",
+      "schema": "bank100000000127",
+      "packageName": "ru.ftc.faktura.kbhmb"
+    },
+    {
+      "id": "bank100000000282",
+      "name": "ЦМРБанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000282.png",
+      "schema": "bank100000000282",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000231",
+      "name": "ЦентроКредит",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000231.png",
+      "schema": "bank100000000231",
+      "packageName": "com.compassplus.mobicash.customer"
+    },
+    {
+      "id": "bank100000000265",
+      "name": "Цифра банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000265.png",
+      "schema": "bank100000000265",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000106",
+      "name": "ЧЕЛИНДБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000106.png",
+      "schema": "bank100000000106",
+      "packageName": "com.isimplelab.ibank.chelind"
+    },
+    {
+      "id": "bank100000000094",
+      "name": "ЧЕЛЯБИНВЕСТБАНК",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000094.png",
+      "schema": "bank100000000094",
+      "packageName": "ru.chelyabinvestbank.investpay"
+    },
+    {
+      "id": "bank100000000198",
+      "name": "Экономбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000198.png",
+      "schema": "bank100000000198",
+      "packageName": ""
+    },
+    {
+      "id": "bank100000000044",
+      "name": "Экспобанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000044.png",
+      "schema": "bank100000000044",
+      "packageName": "ru.ftc.faktura.expobank"
+    },
+    {
+      "id": "bank100000000105",
+      "name": "Эс-Би-Ай Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000105.png",
+      "schema": "bank100000000105",
+      "packageName": "ru.sbi.android"
+    },
+    {
+      "id": "bank100000000160",
+      "name": "ЮГ-Инвестбанк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000160.png",
+      "schema": "bank100000000160",
+      "packageName": "com.bifit.mobile.citizen.invb"
+    },
+    {
+      "id": "bank100000000030",
+      "name": "ЮниКредит Банк",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000030.png",
+      "schema": "bank100000000030",
+      "packageName": "ru.unicredit.android"
+    },
+    {
+      "id": "bank100000000150",
+      "name": "Яндекс",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000150.png",
+      "schema": "bank100000000150",
+      "packageName": "com.yandex.bank"
+    },
+    {
+      "id": "bank100000000247",
+      "name": "банк Раунд",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000247.png",
+      "schema": "bank100000000247",
+      "packageName": "com.isimplelab.ionic.round.prod"
+    },
+    {
+      "id": "bank100000000266",
+      "name": "банк Элита",
+      "logoUrl": "https://qr.nspk.ru/proxyapp/logo/bank100000000266.png",
+      "schema": "bank100000000266",
+      "packageName": ""
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS vpn_admin CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS vpn_admin.documents (
+  name VARCHAR(64) NOT NULL PRIMARY KEY,
+  body_text LONGTEXT NOT NULL,
+  checksum CHAR(64) NOT NULL,
+  updated_at DATETIME(3) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

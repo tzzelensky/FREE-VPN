@@ -1,0 +1,10 @@
+{
+  "name": "vpn-telegram-admin",
+  "private": true,
+  "scripts": {
+    "dev:api": "npm run dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend",
+    "test": "npm test --prefix backend",
+    "check:module-sizes": "node scripts/check-module-sizes.mjs"
+  }
+}

@@ -1,0 +1,28 @@
+-- Нормализованный журнал системных событий и действий панели (ELK-лайт).
+CREATE TABLE IF NOT EXISTS system_logs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  created_at DATETIME(3) NOT NULL,
+  level VARCHAR(10) NOT NULL DEFAULT 'info',
+  category VARCHAR(32) NOT NULL DEFAULT 'system',
+  source VARCHAR(32) NOT NULL DEFAULT 'api',
+  action VARCHAR(64) NOT NULL,
+  actor_type VARCHAR(16) NULL,
+  actor_id VARCHAR(64) NULL,
+  method VARCHAR(10) NULL,
+  path VARCHAR(255) NULL,
+  status_code SMALLINT UNSIGNED NULL,
+  duration_ms INT UNSIGNED NULL,
+  ip VARCHAR(64) NULL,
+  request_id VARCHAR(64) NULL,
+  message VARCHAR(500) NOT NULL,
+  meta_json MEDIUMTEXT NULL,
+  ai_explanation TEXT NULL,
+  ai_explanation_model VARCHAR(64) NULL,
+  ai_explained_at DATETIME(3) NULL,
+  KEY idx_system_logs_created (created_at),
+  KEY idx_system_logs_cat_created (category, created_at),
+  KEY idx_system_logs_level_created (level, created_at),
+  KEY idx_system_logs_status_created (status_code, created_at),
+  KEY idx_system_logs_actor_created (actor_id, created_at),
+  FULLTEXT KEY ft_system_logs_msg (message, path, action)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

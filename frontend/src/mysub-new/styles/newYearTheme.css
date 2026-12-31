@@ -1,0 +1,282 @@
+/* ================================================================
+   Новогодняя тема «Стеклянная зимняя ночь» (Вариант 3)
+   ================================================================ */
+
+/* —— Фон экрана: тёмная и светлая зимняя тема —— */
+.mn-app--v2.mn-app--dark.mn-app--new-year,
+.mn-app--v2.mn-app--dark.mn-app--new-year .mn-app__bg,
+.mn-app--dark.mn-app--new-year,
+.mn-app--dark.mn-app--new-year .mn-app__bg,
+.mysub-wrap--new-year:not(.mysub-wrap--light),
+.mysub-loading-screen--new-year:not(.mysub-loading-screen--light) {
+  --mn-bg: #080d1a;
+  --mn-bg2: #0c162d;
+  --mn-card: rgba(15, 25, 48, 0.58);
+  --mn-border: rgba(186, 230, 253, 0.16);
+  --mn-shadow: 0 14px 36px rgba(2, 6, 23, 0.48);
+  background:
+    radial-gradient(ellipse 88% 44% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(ellipse 68% 36% at 85% 14%, rgba(147, 197, 253, 0.1), transparent 65%),
+    linear-gradient(180deg, #080d1a 0%, #0b1429 55%, #070b16 100%) !important;
+}
+
+.mn-app--v2.mn-app--light.mn-app--new-year,
+.mn-app--v2.mn-app--light.mn-app--new-year .mn-app__bg,
+.mn-app--light.mn-app--new-year,
+.mn-app--light.mn-app--new-year .mn-app__bg,
+.mysub-wrap--light.mysub-wrap--new-year,
+.mysub-loading-screen--light.mysub-loading-screen--new-year {
+  --mn-bg: #eef5ff;
+  --mn-bg2: #e3efff;
+  --mn-card: rgba(255, 255, 255, 0.74);
+  --mn-border: rgba(148, 197, 244, 0.36);
+  --mn-shadow: 0 10px 28px rgba(15, 40, 80, 0.08);
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(186, 230, 253, 0.52), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 85% 18%, rgba(224, 242, 254, 0.65), transparent 65%),
+    linear-gradient(180deg, #eef5ff 0%, #f5f9ff 55%, #e8f1ff 100%) !important;
+}
+
+/* —— Матовые стеклянные карточки с морозным инеем по верхнему краю —— */
+.mn-app--new-year .mn-card {
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.mn-app--dark.mn-app--new-year .mn-card {
+  border-top-color: rgba(224, 242, 254, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 32px rgba(2, 6, 23, 0.42);
+}
+
+.mn-app--light.mn-app--new-year .mn-card {
+  border-top-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 28px rgba(15, 40, 80, 0.07);
+}
+
+.mn-app--new-year .mn-hero {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 18px 44px color-mix(in srgb, var(--mn-primary-solid) 28%, transparent);
+}
+
+.mn-app--new-year .mn-bottom-nav__inner {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.mn-app--dark.mn-app--new-year .mn-bottom-nav__inner {
+  background: rgba(13, 22, 44, 0.72);
+  border-color: rgba(186, 230, 253, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 14px 36px rgba(2, 6, 23, 0.55);
+}
+
+.mn-app--light.mn-app--new-year .mn-bottom-nav__inner {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(148, 197, 244, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 12px 30px rgba(15, 40, 80, 0.1);
+}
+
+/* —— Снежинки —— */
+.mn-ny-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.mn-ny-snow--embedded,
+.webapp-preview__app .mn-ny-snow,
+.webapp-preview__phone-screen .mn-ny-snow {
+  position: absolute;
+  inset: 0;
+}
+
+.mn-ny-flake {
+  position: absolute;
+  top: -24px;
+  display: block;
+  opacity: var(--mn-snow-op, 0.7);
+  will-change: transform;
+  animation: mnSnowFall var(--mn-snow-dur, 12s) linear var(--mn-snow-delay, 0s) infinite;
+}
+
+.mn-ny-flake--dot {
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(224, 242, 254, 0.85);
+}
+
+.mn-ny-flake--crystal {
+  color: rgba(236, 248, 255, 0.92);
+  filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.55));
+}
+
+.mn-ny-flake--crystal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mn-app--light.mn-app--new-year .mn-ny-flake--dot,
+.mysub-loading-screen--light.mysub-loading-screen--new-year .mn-ny-flake--dot {
+  background: rgba(116, 178, 240, 0.88);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.95);
+}
+
+.mn-app--light.mn-app--new-year .mn-ny-flake--crystal,
+.mysub-loading-screen--light.mysub-loading-screen--new-year .mn-ny-flake--crystal {
+  color: rgba(86, 154, 228, 0.8);
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95));
+}
+
+@keyframes mnSnowFall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--mn-snow-drift, 14px), 52vh, 0) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0) rotate(240deg);
+  }
+}
+
+/* —— Гирлянда на верхней кромке дока —— */
+.mn-ny-garland {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: -5px;
+  height: 16px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
+
+.mn-ny-garland__wire {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(226, 232, 240, 0.35) 10%,
+    rgba(226, 232, 240, 0.35) 90%,
+    transparent
+  );
+}
+
+.mn-app--light.mn-app--new-year .mn-ny-garland__wire {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(100, 116, 139, 0.28) 10%,
+    rgba(100, 116, 139, 0.28) 90%,
+    transparent
+  );
+}
+
+.mn-ny-garland__reflection {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 5px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse 85% 100% at 50% 0%,
+    rgba(251, 191, 36, 0.22),
+    rgba(125, 211, 252, 0.14) 55%,
+    transparent 85%
+  );
+  filter: blur(3px);
+}
+
+.mn-ny-garland__bulbs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 12px;
+}
+
+.mn-ny-bulb {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  transform: translateY(var(--mn-bulb-drop, 1px));
+  animation: mnGarlandTwinkle 2.4s ease-in-out var(--mn-bulb-delay, 0s) infinite;
+}
+
+.mn-ny-bulb--gold {
+  background: #ffd166;
+  box-shadow:
+    0 0 6px 1px rgba(255, 209, 102, 0.9),
+    0 0 12px 2px rgba(251, 191, 36, 0.45);
+}
+
+.mn-ny-bulb--ice {
+  background: #7dd3fc;
+  box-shadow:
+    0 0 6px 1px rgba(125, 211, 252, 0.9),
+    0 0 12px 2px rgba(56, 189, 248, 0.45);
+}
+
+.mn-ny-bulb--champagne {
+  background: #fef3c7;
+  box-shadow:
+    0 0 6px 1px rgba(254, 243, 199, 0.95),
+    0 0 11px 2px rgba(253, 224, 71, 0.4);
+}
+
+.mn-ny-bulb--warm {
+  background: #fca5a5;
+  box-shadow:
+    0 0 6px 1px rgba(252, 165, 165, 0.85),
+    0 0 11px 2px rgba(251, 146, 60, 0.4);
+}
+
+@keyframes mnGarlandTwinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+    filter: brightness(1.08);
+  }
+  50% {
+    opacity: 0.58;
+    filter: brightness(0.85);
+  }
+}
+
+.mn-app--pc.mn-app--pc-v2 .mn-ny-garland {
+  left: 12px;
+  right: 12px;
+  top: -4px;
+}
+
+.mn-app--pc.mn-app--pc-v3 .mn-ny-garland,
+.mn-app--pc.mn-app--pc-v4 .mn-ny-garland {
+  left: 14px;
+  right: 14px;
+  top: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-ny-flake,
+  .mn-ny-bulb {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+.venv/
+allure-results/
+allure-report/
+.env.test
+__pycache__/
+allure-history.jsonl
