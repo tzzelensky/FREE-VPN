@@ -5,16 +5,16 @@
  * После 1.99 → 2.00 (не 1.100): major + 1, minor = 0.
  * Явный крупный релиз: major + 1, minor = 0.
  *
- * При каждом деплое на стенд («катай») также обновляй PANEL_LAST_DEPLOY_AT (ISO UTC).
+ * При каждом выпуске обновляй PANEL_LAST_DEPLOY_AT (ISO UTC).
  */
 export const PANEL_VERSION_MAJOR = 7;
-export const PANEL_VERSION_MINOR = 7;
+export const PANEL_VERSION_MINOR = 8;
 
 /** Максимум minor до перехода на следующий major (1.99 → 2.00). */
 export const PANEL_VERSION_MINOR_MAX = 99;
 
-/** Время последней выкатки на стенд (ISO UTC). Обновлять вместе с bump версии. */
-export const PANEL_LAST_DEPLOY_AT = "2026-12-31T11:51:00.000Z";
+/** Время последнего выпуска (ISO UTC). Обновлять вместе с bump версии. */
+export const PANEL_LAST_DEPLOY_AT = "2026-12-31T20:56:43.000Z";
 
 export function formatPanelVersion(major: number, minor: number): string {
   const m = Math.max(0, Math.floor(Number(major) || 0));
