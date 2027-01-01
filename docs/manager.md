@@ -12,6 +12,12 @@
 
 Локальная проверка охватывает API, страницу входа, главную страницу, JS и сессию нового администратора. Успешный вход на главную подтверждается отдельно. Если SSH прервался, выполните `sudo free-vpn`. Смотрите этап и журнал, продолжайте после перезагрузки или отмените попытку. Журнал этапов хранится в `/etc/free-vpn/progress`. Выход из наблюдения оставляет установку в фоне.
 
+### Telegram Mini App
+
+При публичном HTTPS панель использует адрес \`/mysub\`. Его можно переопределить через \`TELEGRAM_WEBAPP_URL\`. Сохраните токен бота в настройках. Панель установит стандартную кнопку меню в личных чатах и добавит кнопку «Открыть приложение» к новым ответам на \`/start\`. Кнопку запуска в профиле бота (Main Mini App) владелец включает отдельно в BotFather.
+
+Для временной проверки за NAT есть команда \`sudo free-vpn mini-tunnel\`. После подтверждения Cloudflare Quick Tunnel принимает трафик приложения, включая данные авторизации Telegram. Используется отдельный локальный порт с ограниченным набором маршрутов. Админка остаётся закрытой. После перезапуска туннеля адрес меняется, кнопка меню обновляется автоматически. Для старых сообщений повторите \`/start\`. Для отключения повторите команду. Для постоянной работы используйте собственный домен и HTTPS.
+
 ### Меню
 
 | Пункт | Действие |
@@ -46,6 +52,10 @@ Use an interactive SSH session with systemd, apt and Python 3.10+. Review the in
 Confirm the address suggested via api.ipify.org or enter your own. Open the selected HTTPS port at your provider. With your consent Certbot requests a [Let's Encrypt certificate](https://letsencrypt.org/2026/03/11/shorter-certs-certbot). TCP 80 must be free and reachable for issuance and renewal. The renewal timer runs every eight hours. If HTTPS fails, run the printed SSH command on your computer, check the SSH user, host and port, then open the local URL. SSH must allow forwarding. External subscriptions and webhooks require public access.
 
 Run `sudo free-vpn` to reconnect, inspect progress, continue after reboot or cancel. The menu is in Russian. Select **1** to update or roll back code, **2** to repair the service, **3** to reset the password and revoke sessions, **4** to change the address or retry HTTPS, **5** for backups and migration, **6** for URLs or **7** for removal. Removal can retain data, keep a verified archive, or delete all managed local data and archives. External databases are preserved.
+
+On managed HTTPS installations the panel derives the Mini App URL from the public origin and \`/mysub\`. Set \`TELEGRAM_WEBAPP_URL\` to override it. The bot configures the private chat menu and adds a launch button to new \`/start\` replies. Enable Main Mini App in BotFather separately if you want a profile launch button.
+
+For temporary testing behind NAT, \`sudo free-vpn mini-tunnel\` enables or disables a Cloudflare Quick Tunnel on a separate, restricted listener. Cloudflare handles Mini App traffic including Telegram authentication data. The menu automatically follows tunnel address changes. Send \`/start\` again for a new inline button. Use a permanent HTTPS origin for production.
 
 The System tab checks GitHub every 30 minutes. Local archives and legacy managers without source metadata use `tzzelensky/FREE-VPN@main`. For the first update on an older panel, run `sudo free-vpn` and choose 1 then 2 for official main, or 1 then 5 for your own fork.
 

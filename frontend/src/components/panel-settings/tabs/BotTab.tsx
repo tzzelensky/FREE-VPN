@@ -105,6 +105,17 @@ export default function BotTab({
       className="panel-settings-tab-content panel-settings-tab-content--animate"
       id={focusSettingId === "tab-bot" ? settingDomId("tab-bot") : undefined}
     >
+      <SettingsCard title="Telegram Mini App">
+        {telegram?.webAppUrl ? (
+          <a style={{ overflowWrap: "anywhere" }} href={telegram.webAppUrl} target="_blank" rel="noreferrer">
+            {telegram.webAppUrl}
+          </a>
+        ) : (
+          <div role="status" style={{ color: "var(--warning, #e8aa45)" }}>
+            {t("Нужен публичный HTTPS. Настройте адрес через sudo free-vpn → 4 или задайте TELEGRAM_WEBAPP_URL.")}
+          </div>
+        )}
+      </SettingsCard>
       <SettingsCard title={t("Доступ")} sub={t("Токен бота, Gemini и админы")}>
         <div className="form-field" id={settingDomId("botToken")}>
           <FieldLabel label="Telegram Bot Token" hint={PANEL_HINTS.botToken} />

@@ -1,3 +1,4 @@
+import { resolveMiniAppUrl } from "./miniAppUrl.js";
 import { getEffectiveTelegramAdminIds, getPanelBotToken } from "../panelSettings.js";
 
 /**
@@ -24,7 +25,7 @@ export function telegramApiBase(): string {
 
 /** HTTPS URL мини-приложения (как в @BotFather). Для кнопки «Открыть приложение» в рассылках. */
 export function getTelegramWebAppUrl(): string {
-  return (process.env.TELEGRAM_WEBAPP_URL ?? "").trim();
+  return resolveMiniAppUrl();
 }
 
 /** HTTPS URL мини-приложения с переходом на нужную вкладку (например, `devices`). */

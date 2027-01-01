@@ -1,4 +1,4 @@
-import { startManagedTls } from "./managedPanel.js";
+import { startManagedTls, startMiniAppListener } from "./managedPanel.js";
 import dns from "node:dns";
 dns.setDefaultResultOrder("ipv4first");
 import "dotenv/config";
@@ -47,6 +47,7 @@ import {
   isTelegramLongPollingEnabled,
   isTelegramWebhookEnabled,
 } from "./telegram/env.js";
+import { syncMiniAppMenu } from "./telegram/miniAppMenu.js";
 import { startTelegramLongPolling } from "./telegram/polling.js";
 import { resolveTelegramBotUsername } from "./telegram/api.js";
 import { startAutoTrafficNotifyLoop } from "./telegram/trafficNotify.js";
@@ -137,6 +138,7 @@ function syncTelegram() {
   } else {
     console.warn("[telegram] Приём команд отключён. Проверьте TELEGRAM_POLLING и TELEGRAM_WEBHOOK_SECRET.");
   }
+  void syncMiniAppMenu();
   void resolveTelegramBotUsername().catch(() => {});
   if (!notificationLoopsStarted) {
     notificationLoopsStarted = true;
@@ -148,10 +150,13 @@ function syncTelegram() {
   }
 }
 
+const menuTimer = setInterval(() => void syncMiniAppMenu(), 30_000);
+menuTimer.unref();
 const unsubscribeTelegram = onPanelBotTokenChanged(() => queueMicrotask(syncTelegram));
 
 const app = createApp();
 const tlsServer = startManagedTls(app);
+const miniServer = startMiniAppListener(app);
 const PORT = Number(process.env.PORT) || 4000;
 
 const server = app.listen(PORT, process.env.LISTEN_HOST?.trim() || "127.0.0.1", () => {
@@ -200,6 +205,7 @@ function gracefulShutdown(signal: string): void {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log(`[process] received ${signal}, flushing stores and shutting down…`);
+  clearInterval(menuTimer);
   unsubscribeTelegram();
   telegramReceiver?.abort();
   stopConfigVaultSyncLoop();
@@ -212,6 +218,7 @@ function gracefulShutdown(signal: string): void {
     process.exit(0);
   }, 5_000);
   forceExitTimer.unref?.();
+  miniServer?.close();
   tlsServer?.close();
   server.close(() => {
     flushAllDeferredStores();

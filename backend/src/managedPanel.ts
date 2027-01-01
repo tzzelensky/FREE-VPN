@@ -43,3 +43,33 @@ export function startManagedTls(app: express.Express) {
   server.listen(port);
   return server;
 }
+
+// A tunnel must never point at the administrative listener. Only serve the
+// Mini App entry point, its assets and customer endpoints on this loopback port.
+export function miniAppRoute(method: string, rawUrl: string) {
+  const pathname = rawUrl.split("?", 1)[0];
+  if (!/^\/[a-zA-Z0-9_./-]+$/.test(pathname) || pathname.includes("..") || pathname.includes("//")) return false;
+  if (!["GET", "HEAD", "POST"].includes(method)) return false;
+  if (pathname.startsWith("/api/mysub/webapp/")) return true;
+  if (method === "POST") return false;
+  return ["/mysub", "/mysub/", "/favicon.svg", "/api/public/webapp-theme", "/api/mysub/sbp-banks",
+    "/api/mysub/sbp-open", "/api/mysub/happ-open", "/api/mysub/incy-open"].includes(pathname)
+    || /^\/(?:assets|api\/webapp-banners\/image|api\/whitelist-vault\/instruction\/photo)\/[\w.-]+$/.test(pathname);
+}
+
+export function startMiniAppListener(app: express.Express) {
+  const port = Number(process.env.FREE_VPN_MINI_PORT);
+  if (!runDir || !port) return;
+  const mini = express();
+  mini.disable("x-powered-by");
+  mini.use((req, res) => {
+    if (!miniAppRoute(req.method, req.originalUrl)) {
+      res.sendStatus(404);
+      return;
+    }
+    delete req.headers.cookie;
+    delete req.headers.authorization;
+    app(req, res);
+  });
+  return mini.listen(port, "127.0.0.1");
+}

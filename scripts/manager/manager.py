@@ -155,7 +155,7 @@ def prepare(seed, source, name):
     if source == "local":
         shutil.copyfile(seed, ETC / "local.tar.gz")
     shutil.copyfile(seed, SEED)
-    for module in ("manager.py", "host.py", "archive.py"):
+    for module in ("manager.py", "host.py", "archive.py", "mini_tunnel.py"):
         shutil.copyfile(Path(__file__).with_name(module), LIB / module)
     write(
         Path(CMD),
@@ -547,6 +547,9 @@ def reconfigure(s, new):
 
 
 def clean(keep, preserve_backups=False):
+    import mini_tunnel
+    if STATE.exists() and read().get("mini_port"):
+        mini_tunnel.disable()
     PASSWORD.unlink(missing_ok=True)
     for name in (TIMER, RENEW, SERVICE):
         if (UNITS / name).exists():
@@ -647,6 +650,9 @@ def dispatch(action, s):
         certbot(s, True)
         if digest(cert) != before:
             activate(s)
+    elif action == "mini-tunnel":
+        import mini_tunnel
+        mini_tunnel.setup(s)
     elif action == "schedule":
         schedule()
     elif action == "manual":

@@ -1,3 +1,4 @@
+import { getTelegramWebAppUrl } from "./env.js";
 import { subscriptionPublicName } from "./format.js";
 import { inlineBtn, inlineBtnPlain, inlineCopyBtn, inlineUrlBtn } from "./inlineButtonStyles.js";
 import { resolvePublicBaseUrl } from "../publicUrl.js";
@@ -69,6 +70,12 @@ export function subscriptionActionsKeyboard(
   return { inline_keyboard: rows };
 }
 
+function withMiniApp(rows: ReturnType<typeof inlineBtn>[][]) {
+  const url = getTelegramWebAppUrl();
+  const button = { text: "Открыть приложение", web_app: { url } };
+  return { inline_keyboard: url ? [[button], ...rows] : rows };
+}
+
 export function mainMenuInline(
   isAdmin = false,
   referralEnabled = false,
@@ -93,7 +100,7 @@ export function mainMenuInline(
   if (supportAppealsEnabled) {
     rows.push([inlineBtnPlain("Сообщить о проблеме", "appeal_start")]);
   }
-  return { inline_keyboard: rows };
+  return withMiniApp(rows);
 }
 
 /** Напоминание из админки: кнопка «Оплатить» — пока тот же callback, что и в меню (заглушка). */
@@ -146,5 +153,5 @@ export function newUserKeyboard(salesDisabled: boolean, testAvailable = false, a
     rows.push([inlineBtn("Спросить AI", "ai_start", "askAi")]);
   }
   rows.push([inlineBtn("« Меню", "home", "menuHome")]);
-  return { inline_keyboard: rows };
+  return withMiniApp(rows);
 }

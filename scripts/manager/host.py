@@ -413,6 +413,7 @@ User={APP}
 UMask=0077
 RuntimeDirectory=free-vpn
 Environment=FREE_VPN_RUNTIME=/run/free-vpn
+Environment=FREE_VPN_MINI_PORT={int(s.get("mini_port", 0))}
 Environment=FREE_VPN_SOURCE={source}
 Environment=FREE_VPN_REVISION={revision}
 Environment=DOTENV_CONFIG_PATH={envfile(s)}

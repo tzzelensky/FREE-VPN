@@ -1,6 +1,7 @@
 import type { TranslationDict } from "./translate";
 
 export const ADMIN_EN_1: TranslationDict = {
+  "Нужен публичный HTTPS. Настройте адрес через sudo free-vpn → 4 или задайте TELEGRAM_WEBAPP_URL.": "Public HTTPS is required. Set up an address via sudo free-vpn → 4 or set TELEGRAM_WEBAPP_URL.",
   " · {count} ошибок": " · {count} errors",
   " · {count} предупр.": " · {count} warnings",
   " на {amount} ⭐": " for {amount} ⭐",

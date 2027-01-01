@@ -175,6 +175,7 @@ export type PanelSettingsResponse = {
   settings: PanelSettings;
   meta: { sections: PanelSectionMeta[] };
   telegram: {
+    webAppUrl?: string;
     botTokenConfigured: boolean;
     botTokenMasked: string;
     geminiApiKeyConfigured: boolean;

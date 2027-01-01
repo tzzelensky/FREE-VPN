@@ -496,6 +496,15 @@ export async function answerInlineQuery(
   return true;
 }
 
+export async function configureMiniAppMenu(url: string): Promise<void> {
+  const button = { type: "web_app", text: "Открыть приложение", web_app: { url } };
+  const existing = await tgCall<{ type: string; text?: string; web_app?: { url?: string } }>("getChatMenuButton", {});
+  if (!existing.ok) throw new Error("Cannot read Telegram menu");
+  if (existing.result?.type === "web_app" && existing.result.web_app?.url === url && existing.result.text === button.text) return;
+  const response = await tgCall<boolean>("setChatMenuButton", { menu_button: button });
+  if (!response.ok || !response.result) throw new Error("Cannot set Telegram menu");
+}
+
 export async function telegramDeleteWebhook(): Promise<void> {
   const r = await tgCall<boolean>("deleteWebhook", { drop_pending_updates: false });
   if (!r.ok) throw new Error(r.description ?? "deleteWebhook failed");

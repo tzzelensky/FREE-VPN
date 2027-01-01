@@ -1,3 +1,4 @@
+import { resolveMiniAppUrl } from "./telegram/miniAppUrl.js";
 import { resolveDataPath } from "./runtimePaths.js";
 import path from "node:path";
 import {
@@ -478,6 +479,7 @@ export function exportSettingsForClient(settings: PanelSettings) {
     settings,
     meta: { sections: PANEL_SECTION_META },
     telegram: {
+      webAppUrl: resolveMiniAppUrl(),
       botTokenConfigured: tokenInfo.configured,
       botTokenMasked: tokenInfo.masked,
       geminiApiKeyConfigured: geminiInfo.configured,
