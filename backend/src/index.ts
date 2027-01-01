@@ -1,3 +1,4 @@
+import { startManagedTls } from "./managedPanel.js";
 import dns from "node:dns";
 dns.setDefaultResultOrder("ipv4first");
 import "dotenv/config";
@@ -134,6 +135,7 @@ void syncConfigVaultGeminiTags().catch((e) => console.error("[config-vault] init
 }
 
 const app = createApp();
+const tlsServer = startManagedTls(app);
 const PORT = Number(process.env.PORT) || 4000;
 
 const server = app.listen(PORT, process.env.LISTEN_HOST?.trim() || "127.0.0.1", () => {
@@ -216,6 +218,7 @@ function gracefulShutdown(signal: string): void {
     process.exit(0);
   }, 5_000);
   forceExitTimer.unref?.();
+  tlsServer?.close();
   server.close(() => {
     flushAllDeferredStores();
     void shutdownSystemLogsAsync().finally(() => process.exit(0));

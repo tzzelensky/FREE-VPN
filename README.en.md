@@ -44,6 +44,22 @@ Once payment is confirmed, the Mini App displays a personal subscription link. T
 <a id="start"></a>
 ## Quick start
 
+### Server installation
+
+Use an interactive SSH terminal on **Debian 12 or Ubuntu 22.04/24.04** with systemd, curl and sudo. Supports x86-64 and ARM64.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/tzzelensky/FREE-VPN/main/scripts/manager/bootstrap.sh | sudo env SSH_CONNECTION="$SSH_CONNECTION" bash
+```
+
+1. Enter an IP or domain. Press Enter to accept the suggested address and free port.
+2. Allow certificate issuance or choose SSH access. Save the URL, username and password shown once. If HTTPS is unavailable, run the suggested SSH command on your computer and open the local URL.
+3. Sign in within two minutes or press Enter to skip waiting. Reconnect with `sudo free-vpn` after a disconnect.
+
+[Operations, backups and migration](docs/manager.md#english) · From an extracted archive, run `sudo bash scripts/install.sh`.
+
+### Local setup
+
 **1.** From the project root, install dependencies, generate secrets and set the administrator password.
 
 ```sh
@@ -78,26 +94,11 @@ npm run dev --prefix frontend -- --host localhost
 4. **Payments.** Replace the sample plans, enter your payment details and test checkout. The SBP transfer flow and bank receipt checks target Russian banks.
 
 <details>
-<summary><b>Server installation and updates</b></summary>
-
-On a fresh Ubuntu 22.04/24.04 or Debian 12 server, replace the example domain and run this command from the extracted release.
-
-```sh
-sudo bash scripts/install.sh panel.example.org
-```
-
-Test on a disposable VM first. The installer changes system packages, Nginx, UFW and systemd. It uses local sources unless you set `REPO_URL`. For manual installations, enable HTTPS, secure cookies and `NODE_ENV=production`.
-
-Git updates require an `origin` remote and annotated version tags. Release archives contain no Git history. Check schema, paths and API compatibility before migrating an existing installation.
-
-</details>
-
-<details>
 <summary><b>Storage and backups</b></summary>
 
 Local data lives in `$XDG_STATE_HOME/vpn-admin` or `~/.local/state/vpn-admin`. Set `DATA_PATH` to override the main JSON file path. Supported `STORAGE_MODE` values are `json` (default), `dual` and `mysql`. SQL mode still writes local files. Give each instance separate secrets, a data directory and a database.
 
-Pause writes, set `DATA_DIR`, `BACKUP_DIR` and `ENV_FILE`, then run `bash scripts/backup-db.sh`. You need Python 3 and a dump utility for SQL. The server defaults are `/opt/vpn-admin/data` and `/opt/vpn-admin/backups`. Keep a separate encrypted copy of `.env` including `APP_SECRET`. Back up stores outside `DATA_DIR` too. Test recovery in an empty directory and a separate database.
+On managed installations run `sudo free-vpn` and select 5. Store the encrypted archive and its password separately off the VPS.
 
 </details>
 

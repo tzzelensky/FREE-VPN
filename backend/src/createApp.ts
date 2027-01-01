@@ -1,3 +1,4 @@
+import { mountManagedPanel } from "./managedPanel.js";
 import express, { type Express } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -108,7 +109,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
         ? false
         : "auto";
 
-  app.set("trust proxy", 1);
+  app.set("trust proxy", process.env.FREE_VPN_RUNTIME ? false : 1);
 
   app.use(
     helmet({
@@ -490,6 +491,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
     res.type("text/html; charset=utf-8").send(buildSubscriptionDecoyHtml());
   });
 
+  mountManagedPanel(app);
   app.use("/api/auth", authRouter);
   app.use("/api/servers", serversRouter);
   app.use("/api/routers", routersRouter);

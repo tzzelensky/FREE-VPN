@@ -71,6 +71,13 @@ function KpiValue({ value, loading }: { value: number | null; loading: boolean }
 }
 
 export default function HomePage() {
+  useEffect(() => {
+    if (import.meta.env.VITE_FREE_VPN_MANAGED === "1") {
+      void fetch("/api/auth/setup-confirm", {
+        method: "POST", headers: { "X-Panel-Page": "home" },
+      }).catch(() => undefined);
+    }
+  }, []);
   const { t, dateLocale } = useAdminI18n();
   const panel = usePanelSettings();
   const [users, setUsers] = useState<UserDto[]>(() => readUsersListCache()?.users ?? []);

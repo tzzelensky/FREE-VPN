@@ -1,3 +1,4 @@
+import { markPanelLogin } from "../managedPanel.js";
 import { Router, type Request } from "express";
 import { randomInt, timingSafeEqual } from "node:crypto";
 import { SESSION_COOKIE_NAME } from "../sessionCookie.js";
@@ -52,12 +53,14 @@ function completeLogin(req: Request): Promise<void> {
         req.session.pending_login_2fa = undefined;
         if (accessVerified) req.session.panel_access_verified = true;
         req.session.user = { ok: true };
+        markPanelLogin(req);
         resolve();
       });
     } else {
       req.session.pending_login_2fa = undefined;
       if (accessVerified) req.session.panel_access_verified = true;
       req.session.user = { ok: true };
+      markPanelLogin(req);
       resolve();
     }
   });

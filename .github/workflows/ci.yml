@@ -28,7 +28,7 @@ jobs:
           ./gitleaks dir --redact=100 source
           cd source
           node scripts/check-release.mjs --archive
-          for script in scripts/*.sh backend/scripts/*.sh tests/run.sh; do bash -n "$script"; done
+          for script in scripts/manager/*.sh scripts/*.sh backend/scripts/*.sh tests/run.sh; do bash -n "$script"; done
       - name: Build and verify fresh instances
         run: |
           cd "$RUNNER_TEMP/source"
@@ -49,3 +49,9 @@ jobs:
           cd frontend
           npx playwright install --with-deps chromium
           npm run test:e2e
+      - name: Managed installation and browser login
+        run: |
+          cd "$RUNNER_TEMP/source"
+          python -m pip install bcrypt cryptography
+          VITE_FREE_VPN_MANAGED=1 npm run build --prefix frontend
+          MANAGED_SMOKE=1 python scripts/manager/test_manager.py
