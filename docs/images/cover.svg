@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="1200" height="290" role="img" aria-labelledby="title">
+  <title id="title">FREE-VPN · Self-hosted VPN panel</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#081222"/><stop offset="1" stop-color="#0b2150"/></linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#affff6"/><stop offset=".48" stop-color="#48d6ff"/><stop offset="1" stop-color="#4577fc"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#008afe" stop-opacity=".58"/><stop offset="1" stop-color="#1572ff" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9abdfb" opacity=".23"/></pattern>
+    <clipPath id="frame"><rect width="1200" height="290" rx="22"/></clipPath>
+    <g id="dot"><circle r="13" fill="#47e4ff" opacity=".16"/><circle r="5" fill="#a2fbff"/></g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="290" fill="url(#bg)"/>
+    <rect width="1200" height="290" fill="url(#grid)"/>
+    <circle cx="898" cy="152" r="330" fill="url(#halo)"/>
+    <g fill="none" stroke="#709bfa" opacity=".48">
+      <g transform="translate(900 145) rotate(-17)">
+        <ellipse rx="187" ry="187"/><ellipse rx="126" ry="187"/><ellipse rx="52" ry="187"/>
+        <ellipse rx="187" ry="62"/><ellipse rx="187" ry="133"/><path d="M-187 0H187"/>
+      </g>
+      <ellipse cx="900" cy="145" rx="353" ry="91" transform="rotate(-17 900 145)" stroke="#77edff" stroke-width="1.5"/>
+      <ellipse cx="900" cy="145" rx="320" ry="104" transform="rotate(22 900 145)" stroke-dasharray="5 6"/>
+    </g>
+    <use href="#dot" x="642" y="165"/><use href="#dot" x="1132" y="145"/>
+    <use href="#dot" x="1049" y="31"/><use href="#dot" x="747" y="252"/>
+    <g transform="translate(900 144)">
+      <path d="M0-102 89-69V-8Q89 64 0 110Q-89 64-89-8V-69Z" fill="#0c2450" stroke="url(#ice)" stroke-width="3"/>
+      <path d="M0-84 73-57V-8Q73 51 0 92Q-73 51-73-8V-57Z" fill="url(#ice)"/>
+      <path d="M-31-2-9 20 34-24" fill="none" stroke="#0c2450" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <path d="M68 64h36" stroke="#60e1ff" stroke-width="4" stroke-linecap="round"/>
+      <text x="121" y="70" fill="#76e3ff" font-size="17" font-weight="700" letter-spacing="4">SELF-HOSTED</text>
+      <text x="60" y="177" fill="#f3f8ff" font-size="102" font-weight="900" letter-spacing="-5">FREE<tspan fill="url(#ice)">-VPN</tspan></text>
+      <text x="68" y="231" fill="#bcd1f6" font-size="23" letter-spacing="1">Admin panel  ·  Telegram bot  ·  Mini App</text>
+    </g>
+  </g>
+</svg>

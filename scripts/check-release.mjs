@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync, lstatSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -8,6 +9,25 @@ const json = new Set([
   "backend/src/openapi/adminOpenApi.json", "backend/src/openapi/endpointDescriptions.json",
   "backend/src/sbpBanksFallback.json",
 ]);
+// Only reviewed screenshots of the isolated demo are allowed. Review replacements before updating hashes.
+const demoScreenshots = new Map([
+  ["docs/images/admin.png", "54cbdd18e2cb7649ef3202233ce7f43e4077712ceffb2df72b8e7069606a3974"],
+  ["docs/images/pay.png", "085b19d72b071eca6f944b2ec4fe16d4edcb2b1062f115905c73a638573a253f"],
+  ["docs/images/receipt.png", "efee7194216fd36609078154c0ea5925a79c50f88ee5b9fd609972bf2c922fc2"],
+  ["docs/images/shop.png", "eaf7578599ce72ffe679bcd20ec6b57cbd1701dcdac109083208528306109133"],
+  ["docs/images/users.png", "53c923668fc8a1786b74dcb1a3df9c3f8204ce98b72b20a0fa93462d5fd625a9"],
+]);
+function checkFile(file) {
+  if (!lstatSync(file).isFile()) return "not a regular file";
+  const bytes = readFileSync(file);
+  const expected = demoScreenshots.get(file);
+  if (expected) {
+    if (createHash("sha256").update(bytes).digest("hex") !== expected) return "screenshot needs review";
+    return;
+  }
+  return reason(file.replace(/^backend\/dist\//, "backend/src/"), bytes.toString("utf8"));
+}
+
 function reason(file, text) {
   if (/(^|\/)(\.env(?!\.example$)|\.claude|\.cursor|\.agents|data|uploads|receipts|backups|node_modules|coverage|artifacts|\.venv|\.ssh)(\/|$|\.)/i.test(file)
     || /\.(log|bak|dump|sqlite\d*|db|ovpn|key|pem|p12|zip|gz|tgz|har|session|png|jpe?g|pdf|map)$/i.test(file)
@@ -36,8 +56,7 @@ const files = process.argv.includes("--archive") ? walk(".") :
 if (process.argv.includes("--dist")) files.push(...walk("backend/dist"), ...walk("frontend/dist"));
 assert.ok(files.includes("backend/package.json") && files.includes("frontend/package.json"));
 for (const file of files) {
-  const why = !lstatSync(file).isFile() ? "not a regular file" :
-    reason(file.replace(/^backend\/dist\//, "backend/src/"), readFileSync(file, "utf8"));
+  const why = checkFile(file);
   if (why) {
     console.error(file, why);
     process.exitCode = 1;

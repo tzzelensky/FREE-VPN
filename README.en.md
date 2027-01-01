@@ -1,0 +1,121 @@
+![FREE-VPN — Admin panel, Telegram bot and Mini App](docs/images/cover.svg)
+
+<p align="center">
+  <a href="README.md">Русский</a> · <strong>English</strong>
+  <br>
+  <a href="#start">Quick start</a> · <a href="#screens">Screenshots</a> · <a href="#setup">Configuration</a> · <a href="SECURITY.md">Security (RU)</a>
+</p>
+
+**FREE-VPN** is a self-hosted dashboard for running a VPN service. You connect servers, set prices and monitor usage. Customers choose a plan in the Telegram Mini App and receive a subscription link to import into their VPN client.
+
+You only need **Node.js 22+ and npm** to explore the dashboard. To connect clients, bring your own VPN servers. The project ships without access keys or customer accounts.
+
+<a id="screens"></a>
+## How it works
+
+![Dashboard showing service health, server load and API latency](docs/images/admin.png)
+
+| Area | What you can do |
+| --- | --- |
+| **Servers and configurations** | Connect nodes, import keys, check availability and assemble a subscription. |
+| **Customers** | Set expiration dates, traffic quotas and device limits. Renew or suspend access. |
+| **Store** | Configure plans, promo codes, Telegram Stars and bank transfers. |
+| **Bot and support** | Send renewal reminders, schedule announcements and reply to support requests. |
+
+<details>
+<summary><b>View customer accounts and access controls</b></summary>
+
+![Demo customer accounts with traffic limits and expiration dates](docs/images/users.png)
+
+</details>
+
+### Buying a subscription in Telegram
+
+| Choose a plan | Pay by bank transfer | Upload the receipt |
+| :---: | :---: | :---: |
+| [![Plans and billing periods](docs/images/shop.png)](docs/images/shop.png) | [![Transfer amount and instructions](docs/images/pay.png)](docs/images/pay.png) | [![Receipt upload](docs/images/receipt.png)](docs/images/receipt.png) |
+
+Once payment is confirmed, the Mini App displays a personal subscription link. The customer imports it into their VPN client. All screenshots show a demo account in the Russian interface.
+
+<a id="start"></a>
+## Quick start
+
+**1.** From the project root, install dependencies, generate secrets and set the administrator password.
+
+```sh
+npm ci --prefix backend
+npm ci --prefix frontend
+node scripts/setup-local.mjs
+npm run admin:reset-password --prefix backend
+```
+
+Press Enter to generate a password and save it when shown. Manually typed passwords are visible in the terminal. The setup script creates `backend/.env` once and refuses to overwrite it.
+
+**2.** Start the API and frontend in separate terminals from the project root.
+
+```sh
+# Terminal 1
+npm run dev:api
+```
+
+```sh
+# Terminal 2
+npm run dev --prefix frontend -- --host localhost
+```
+
+**3.** Open the [login page](http://localhost:5173/login) and sign in as `admin`. If the dashboard does not load, check [API health](http://127.0.0.1:4000/api/health). Keep the development server off the public internet.
+
+<a id="setup"></a>
+## Before connecting your first customer
+
+1. **Branding.** Set your service name and time zone. The default is UTC.
+2. **Access.** Add a server or import configurations. Create a test customer, check the subscription link and try connecting.
+3. **Telegram.** Set `PUBLIC_API_URL`, `FRONTEND_ORIGIN`, bot token, administrator IDs and the HTTPS Mini App URL ending in `/mysub`. See the [environment template](backend/.env.example). Choose polling or a webhook. Enable two-factor login after testing the bot.
+4. **Payments.** Replace the sample plans, enter your payment details and test checkout. The SBP transfer flow and bank receipt checks target Russian banks.
+
+<details>
+<summary><b>Server installation and updates</b></summary>
+
+On a fresh Ubuntu 22.04/24.04 or Debian 12 server, replace the example domain and run this command from the extracted release.
+
+```sh
+sudo bash scripts/install.sh panel.example.org
+```
+
+Test on a disposable VM first. The installer changes system packages, Nginx, UFW and systemd. It uses local sources unless you set `REPO_URL`. For manual installations, enable HTTPS, secure cookies and `NODE_ENV=production`.
+
+Git updates require an `origin` remote and annotated version tags. Release archives contain no Git history. Check schema, paths and API compatibility before migrating an existing installation.
+
+</details>
+
+<details>
+<summary><b>Storage and backups</b></summary>
+
+Local data lives in `$XDG_STATE_HOME/vpn-admin` or `~/.local/state/vpn-admin`. Set `DATA_PATH` to override the main JSON file path. Supported `STORAGE_MODE` values are `json` (default), `dual` and `mysql`. SQL mode still writes local files. Give each instance separate secrets, a data directory and a database.
+
+Pause writes, set `DATA_DIR`, `BACKUP_DIR` and `ENV_FILE`, then run `bash scripts/backup-db.sh`. You need Python 3 and a dump utility for SQL. The server defaults are `/opt/vpn-admin/data` and `/opt/vpn-admin/backups`. Keep a separate encrypted copy of `.env` including `APP_SECRET`. Back up stores outside `DATA_DIR` too. Test recovery in an empty directory and a separate database.
+
+</details>
+
+<details>
+<summary><b>Build and test</b></summary>
+
+Run these commands in a clean checkout after installing dependencies. Python scenarios require Python 3 and venv.
+
+```sh
+npm run build --prefix backend
+npm run build --prefix frontend
+node scripts/test-isolation.mjs
+npm test --prefix backend
+npm test --prefix frontend
+(cd frontend && npx playwright install chromium && npm run test:e2e)
+bash tests/run.sh
+```
+
+For SQL, set `QA_STORAGE_MODE=mysql` and point `MYSQL_*` at a disposable database ending in `_test`. **Tests clear tables.** Run `node scripts/check-release.mjs --dist` in Git or `node scripts/check-release.mjs --archive` in a fresh archive before installing dependencies.
+
+</details>
+
+---
+
+**License.** The panel has no open-source license yet. Third-party components retain their own licenses. Review the [data handling notes in Russian](SECURITY.md) before enabling external integrations.
