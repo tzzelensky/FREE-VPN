@@ -10,6 +10,10 @@
 
 You only need **Node.js 22+ and npm** to explore the dashboard. To connect clients, bring your own VPN servers. The project ships without access keys or customer accounts.
 
+### Make it yours
+
+Fork the repo or clone your own copy and vibe-code the features you need. Start small with a dashboard card, a new Mini App theme or a renewal reminder. Use test data while experimenting. Keep production credentials, receipts and customer data out of AI prompts.
+
 <a id="screens"></a>
 ## How it works
 
@@ -118,4 +122,10 @@ For SQL, set `QA_STORAGE_MODE=mysql` and point `MYSQL_*` at a disposable databas
 
 ---
 
-**License.** The panel has no open-source license yet. Third-party components retain their own licenses. Review the [data handling notes in Russian](SECURITY.md) before enabling external integrations.
+## License
+
+FREE-VPN is licensed under the [GNU AGPL version 3](LICENSE) (`AGPL-3.0-only`). You can modify the panel and use it commercially. Keep copyright and license notices intact. When distributing a modified version, identify and date your changes, follow the AGPL terms and provide the corresponding source.
+
+If users interact with your modified version over a network, prominently offer them the corresponding source of the exact version you run, free of charge, including the scripts needed to build and install it. For example, add a **Source code** link to the dashboard and Mini App menus. Make sure those users can access the archive. Keep secrets and live data out of it.
+
+[Dependency licenses](THIRD_PARTY.md) · [Data handling (RU)](SECURITY.md)

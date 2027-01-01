@@ -1,0 +1,40 @@
+environment,package,version,scope,license
+containers,Pygments,2.21.1,transitive,BSD-2-Clause
+containers,certifi,2026.11.20,transitive,MPL-2.0
+containers,charset-normalizer,3.5.3,transitive,MIT
+containers,docker,7.2.0,transitive,Apache-2.0
+containers,idna,3.22,transitive,BSD-3-Clause
+containers,iniconfig,2.3.1,transitive,MIT
+containers,packaging,26.4,transitive,Apache-2.0 OR BSD-2-Clause
+containers,pluggy,1.7.0,transitive,MIT
+containers,pytest,9.2.0,direct,MIT
+containers,python-dotenv,1.2.5,transitive,BSD-3-Clause
+containers,requests,2.34.2,transitive,Apache-2.0
+containers,testcontainers,4.16.0,direct,Apache-2.0
+containers,typing_extensions,4.16.0,transitive,PSF-2.0
+containers,urllib3,2.8.1,transitive,MIT
+containers,wrapt,2.5.2,transitive,BSD-2-Clause
+tests,PyMySQL,1.1.2,direct,MIT
+tests,Pygments,2.21.1,transitive,BSD-2-Clause
+tests,allure-pytest,2.16.2,direct,Apache-2.0
+tests,allure-python-commons,2.16.2,transitive,Apache-2.0
+tests,attrs,26.2.0,transitive,MIT
+tests,certifi,2026.11.20,transitive,MPL-2.0
+tests,cffi,2.1.1,transitive,MIT-0
+tests,charset-normalizer,3.5.3,transitive,MIT
+tests,cryptography,44.0.2,direct,Apache-2.0 OR BSD-3-Clause
+tests,idna,3.22,transitive,BSD-3-Clause
+tests,iniconfig,2.3.1,transitive,MIT
+tests,packaging,26.4,transitive,Apache-2.0 OR BSD-2-Clause
+tests,pluggy,1.7.0,transitive,MIT
+tests,pycparser,3.12,transitive,BSD-3-Clause
+tests,pytest,8.4.2,direct,MIT
+tests,requests,2.32.5,direct,Apache-2.0
+tests,urllib3,2.8.1,transitive,MIT
+tools,PyNaCl,1.6.2,transitive,Apache-2.0
+tools,bcrypt,5.1.0,transitive,Apache-2.0
+tools,cffi,2.1.1,transitive,MIT-0
+tools,cryptography,51.0.1,transitive,Apache-2.0 OR BSD-3-Clause
+tools,invoke,3.0.4,transitive,BSD-2-Clause
+tools,paramiko,5.1.0,direct,LGPL-2.1
+tools,pycparser,3.12,transitive,BSD-3-Clause

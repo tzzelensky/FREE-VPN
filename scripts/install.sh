@@ -267,7 +267,9 @@ setup_dirs_and_repo() {
       done
       rsync -a "$SOURCE_ROOT/backend"/{scripts,sql} "$TMP/src/backend/"
       rsync -a "$SOURCE_ROOT/frontend"/{index.html,public,vite.config.ts} "$TMP/src/frontend/"
-      rsync -a "$SOURCE_ROOT/scripts" "$TMP/src/"
+      rsync -a "$SOURCE_ROOT"/{scripts,LICENSE,THIRD_PARTY.md} "$TMP/src/"
+      mkdir -p "$TMP/src/docs"
+      rsync -a "$SOURCE_ROOT"/docs/{npm,python}-licenses.csv "$TMP/src/docs/"
     fi
     # Не затираем data/ и существующий .env
     rsync -a \
