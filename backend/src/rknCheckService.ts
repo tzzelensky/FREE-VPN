@@ -1,3 +1,4 @@
+import { getPanelSettings } from "./panelSettings.js";
 import { execFile } from "node:child_process";
 import dns from "node:dns/promises";
 import os from "node:os";
@@ -738,7 +739,7 @@ export async function checkPanelRknStatus(options: {
   fetchImpl?: typeof fetch;
 } = {}): Promise<PanelRknCheckDto> {
   const fetcher = options.fetchImpl ?? fetch;
-  const enabled = process.env.RKN_CHECK_ENABLED === "1";
+  const enabled = getPanelSettings().security.rknCheckEnabled;
   const target = !enabled ? "" : await resolvePanelRknTarget({
     explicitTarget: options.target,
     reqHost: options.reqHost,
@@ -754,7 +755,7 @@ export async function checkPanelRknStatus(options: {
       reachableFromRu: null,
       http404Fallback: false,
       summary: enabled ? "IP панели не определён" : "Внешняя проверка отключена",
-      detail: !enabled ? "Для включения задайте RKN_CHECK_ENABLED=1" : "Укажите FRONTEND_ORIGIN или PANEL_PUBLIC_IP для проверки через enterno.io/rkn",
+      detail: !enabled ? "Включите внешнюю проверку IP в настройках системы." : "Укажите FRONTEND_ORIGIN или PANEL_PUBLIC_IP для проверки через enterno.io/rkn",
       registryVerdict: null,
       reason: null,
       authority: null,

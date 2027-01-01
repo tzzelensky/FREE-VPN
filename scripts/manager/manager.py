@@ -173,6 +173,7 @@ exec /usr/bin/python3 -Es /usr/local/lib/free-vpn/manager.py "$@"
 def start():
     run(
         "systemd-run",
+        "--quiet",
         "--collect",
         "--unit=" + JOB,
         "--property=Type=exec",
@@ -256,36 +257,69 @@ def wait_browser(seconds=120):
     print("Панель запущена. Вход из браузера пока не подтверждён")
 
 
+def loader(step, elapsed, width):
+    frames = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
+    spinner = frames[int(elapsed * 10) % len(frames)]
+    minutes, seconds = divmod(int(elapsed), 60)
+    clock = f"{minutes:02}:{seconds:02}"
+    label = f"{step + 1}/{len(STEPS)}  {STEPS[step]}"
+    bar = " ".join("━━━" if i < step else "╺━╸" if i == step else "┄┄┄" for i in range(len(STEPS)))
+    if width >= len(label) + len(bar) + len(clock) + 10:
+        label = f"{bar}   {label}"
+    if width < len(label) + len(clock) + 6:
+        label = label[: max(3, width - len(clock) - 7)] + "…"
+    line = f"{spinner}  {label}  {clock}"
+    if "NO_COLOR" not in os.environ:
+        line = f"\033[1;36m{spinner}\033[0m  {label}  \033[36m{clock}\033[0m"
+    return "\r\033[2K" + line
+
+
 def watch():
-    print("Для выхода нажмите Enter. Установка продолжится в фоне. Вернуться — sudo free-vpn")
+    print("Enter — оставить установку в фоне  ·  Вернуться — sudo free-vpn")
+    animated = sys.stdout.isatty() and os.getenv("TERM") != "dumb"
+    started = time.monotonic()
     last = -1
     while PENDING.exists():
         try:
-            step = read(PENDING)["step"]
+            step = min(read(PENDING)["step"], len(STEPS) - 1)
         except FileNotFoundError:
             break
-        if step != last and step < len(STEPS):
-            print(f"{step + 1}/{len(STEPS)} · {STEPS[step]}", flush=True)
-            last = step
         if not ctl("is-active", JOB):
             if PENDING.exists():
                 print("Установка остановлена. Для продолжения — sudo free-vpn")
                 return
             break
-        if select.select([sys.stdin], [], [], 1)[0]:
-            sys.stdin.readline()
-            return
+        if step != last and not animated:
+            print(f"{step + 1}/{len(STEPS)} · {STEPS[step]}", flush=True)
+        last = step
+        # Animate locally, keeping disk reads and systemctl calls at one per second.
+        try:
+            for _ in range(10 if animated else 1):
+                if animated:
+                    frame = loader(step, time.monotonic() - started, shutil.get_terminal_size().columns)
+                    print(frame, end="", flush=True)
+                if select.select([sys.stdin], [], [], 0.1 if animated else 1)[0]:
+                    sys.stdin.readline()
+                    return
+        finally:
+            if animated:
+                print("\r\033[2K", end="", flush=True)
     s = read()
-    print("Панель запущена")
+    print("✓ Панель запущена")
     reveal(s)
+    print("Управление — sudo free-vpn  ·  Удаление — sudo free-vpn remove")
     wait_browser()
 
 
-def pending_menu():
+def pending_menu(cancel=False):
     active = ctl("is-active", JOB)
     step = read(PENDING)["step"]
     print("Установка", "продолжается" if active else "прервана", "·", STEPS[min(step, 4)])
-    choice = input("1. Наблюдать / продолжить\n2. Журнал\n3. Отменить установку\n0. Выйти\n→ ")
+    choice = (
+        "3"
+        if cancel
+        else input("1. Наблюдать / продолжить\n2. Журнал\n3. Отменить установку\n0. Выйти\n→ ")
+    )
     if choice == "1":
         if not active:
             start()
@@ -578,7 +612,7 @@ def menu(s):
 4. Изменить домен или порт
 5. Резервные копии и перенос
 6. Показать адрес панели
-7. Удалить панель
+7. Удалить панель  ·  sudo free-vpn remove
 0. Выход
 → """)
 
@@ -605,7 +639,7 @@ def dispatch(action, s):
         backups(s)
     elif action == "6":
         addresses(s)
-    elif action in ("7", "remove"):
+    elif action in ("7", "remove", "uninstall"):
         remove(s)
     elif action == "renew" and s.get("tls"):
         cert = ETC / "acme/live" / s["tls"] / "fullchain.pem"
@@ -635,7 +669,10 @@ def main():
             worker()
         return
     if PENDING.exists():
-        if not action:
+        if action in ("remove", "uninstall"):
+            print("Установка не завершена. Можно отменить текущую попытку.")
+            pending_menu(cancel=True)
+        elif not action:
             pending_menu()
         return
     with lock():

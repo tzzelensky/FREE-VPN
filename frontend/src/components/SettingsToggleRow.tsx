@@ -27,6 +27,7 @@ export default function SettingsToggleRow({ label, hint, on, onToggle, settingId
         <button
           type="button"
           className={`toggle ios-switch ${on ? "on" : ""}`}
+          aria-label={label}
           aria-pressed={on}
           disabled={disabled}
           onClick={onToggle}

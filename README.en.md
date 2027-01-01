@@ -56,6 +56,10 @@ curl -fsSL https://raw.githubusercontent.com/tzzelensky/FREE-VPN/main/scripts/ma
 2. Allow certificate issuance or choose SSH access. Save the URL, username and password shown once. If HTTPS is unavailable, run the suggested SSH command on your computer and open the local URL.
 3. Sign in within two minutes or press Enter to skip waiting. Reconnect with `sudo free-vpn` after a disconnect.
 
+**Uninstall** with `sudo free-vpn remove`. Choose whether to keep data, save a verified backup or remove all managed local data. Type `УДАЛИТЬ` to confirm.
+
+External IP checks are on by default. Turn them off under Settings → System → Security to hide the indicator and stop sending the panel address to third-party checkers.
+
 [Operations, backups and migration](docs/manager.md#english) · From an extracted archive, run `sudo bash scripts/install.sh`.
 
 ### Local setup

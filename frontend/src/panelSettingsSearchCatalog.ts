@@ -329,6 +329,9 @@ export const PANEL_SETTINGS_SEARCH_CATALOG: PanelSettingsSearchEntry[] = [
     "удаление",
     PANEL_HINTS.confirmDangerous,
   ]),
+  entry("rknCheckEnabled", "system", "Внешняя проверка IP панели (РКН)", "Безопасность", [
+    "ркн", "rkn", "enterno.io", "индикатор", PANEL_HINTS.rknCheckEnabled,
+  ]),
   entry("manualTrafficAdjust", "system", "Регулировка потраченных ГБ", "Безопасность", [
     "гб",
     "трафик",

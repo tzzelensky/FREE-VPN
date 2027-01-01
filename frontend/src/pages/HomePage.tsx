@@ -216,7 +216,7 @@ export default function HomePage() {
               <p className="home-hero__kicker">{greeting}</p>
               <h1 className="home-hero__title">{brand}</h1>
             </div>
-            <PanelRknIndicator />
+            {panel.settings?.security?.rknCheckEnabled && <PanelRknIndicator />}
           </div>
 
           <div className="home-system" aria-label={t("Состояние системы")}>

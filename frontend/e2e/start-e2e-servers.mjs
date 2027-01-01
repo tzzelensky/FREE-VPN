@@ -47,6 +47,7 @@ const tgMockBaseUrl = `http://127.0.0.1:${tgMockPort}`;
 const backendEnv = {
   ...process.env,
   NODE_ENV: "test",
+  RKN_CHECK_ENABLED: "0",
   PORT: String(BACKEND_PORT),
   STORAGE_MODE: "json",
   DATA_PATH: path.join(tmpDir, "data.json"),

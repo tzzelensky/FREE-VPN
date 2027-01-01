@@ -134,7 +134,7 @@ export default function SystemTab({
       return;
     }
     setMsg({
-      type: info.updateAvailable ? "ok" : info.gitAvailable === false ? "err" : "ok",
+      type: !info.ok || !info.gitAvailable ? "err" : "ok",
       text: info.message ?? (info.updateAvailable ? t("Есть обновления.") : t("Актуально.")),
     });
   }
@@ -195,6 +195,7 @@ export default function SystemTab({
             [
               ["maskSecrets", "maskSecrets", "Маскировать секреты в UI"],
               ["confirmDangerousActions", "confirmDangerous", "Подтверждение опасных действий"],
+              ["rknCheckEnabled", "rknCheckEnabled", "Внешняя проверка IP панели (РКН)"],
               ["manualTrafficAdjust", "manualTrafficAdjust", "Регулировка потраченных ГБ на странице пользователей"],
               ["trafficFillEnabled", "trafficFill", "Заполнение трафика"],
             ] as const
@@ -202,6 +203,7 @@ export default function SystemTab({
             const hintMap: Record<string, string> = {
               maskSecrets: PANEL_HINTS.maskSecrets,
               confirmDangerousActions: PANEL_HINTS.confirmDangerous,
+              rknCheckEnabled: PANEL_HINTS.rknCheckEnabled,
               manualTrafficAdjust: PANEL_HINTS.manualTrafficAdjust,
               trafficFillEnabled: PANEL_HINTS.trafficFill,
             };
@@ -625,11 +627,17 @@ export default function SystemTab({
                 <p className="panel-updates-status-card__title">
                   {checking
                     ? t("Проверяем обновления…")
-                    : updateAvailable
-                      ? t("Доступно обновлений: {count}", { count: updateInfo?.behindCount ?? "—" })
-                      : updateInfo?.gitAvailable === false
-                        ? t("Git-обновления недоступны")
-                        : t("Панель актуальна")}
+                    : !updateInfo
+                      ? t("Обновления")
+                      : !updateInfo.ok
+                        ? t("Не удалось проверить обновления.")
+                        : updateAvailable
+                          ? updateInfo.managed
+                            ? t("Доступно обновление панели")
+                            : t("Доступно обновлений: {count}", { count: updateInfo.behindCount })
+                          : updateInfo.gitAvailable
+                            ? t("Панель актуальна")
+                            : t("Git-обновления недоступны")}
                 </p>
                 <p className="panel-updates-status-card__msg">
                   {updateInfo?.message ??
@@ -655,7 +663,14 @@ export default function SystemTab({
             >
               {checking ? t("Проверка…") : t("Проверить наличие обновлений")}
             </button>
-            {updateAvailable && applyPhase === "idle" ? (
+            {updateAvailable && updateInfo?.managed ? (
+              <button type="button" className="primary" onClick={() => {
+                void navigator.clipboard.writeText("sudo free-vpn").then(
+                  () => setMsg({ type: "ok", text: t("Скопировано") }),
+                  () => setMsg({ type: "err", text: t("Не удалось скопировать.") }),
+                );
+              }}>{t("Скопировать команду")}</button>
+            ) : updateAvailable && applyPhase === "idle" ? (
               <button type="button" className="primary" disabled={updateBusy} onClick={() => void apply()}>
                 {t("Обновить сейчас")}
               </button>

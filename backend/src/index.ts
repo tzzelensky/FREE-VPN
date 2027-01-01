@@ -39,12 +39,11 @@ import { initDb, syncAllUsersDeviceLimitFromGlobal } from "./db.js";
 import { flushDeferredStoreWrite } from "./db/store.js";
 import { flushDeferredVaultWrite } from "./vault/configVaultStore.js";
 import { initSurveyDb } from "./surveyDb.js";
-import { initPanelSettings } from "./panelSettings.js";
+import { initPanelSettings, onPanelBotTokenChanged } from "./panelSettings.js";
 import { initStatisticsStore } from "./statisticsStore.js";
 import { getDeviceLimitSettings, setDeviceLimitSettings } from "./deviceLimitStore.js";
 import {
   getTelegramBotToken,
-  getTelegramWebhookSecret,
   isTelegramLongPollingEnabled,
   isTelegramWebhookEnabled,
 } from "./telegram/env.js";
@@ -114,25 +113,42 @@ void syncConfigVaultGeminiTags().catch((e) => console.error("[config-vault] init
   }
 }
 
-{
-  const tgToken = getTelegramBotToken();
-  const tgSecret = getTelegramWebhookSecret();
-  const poll = isTelegramLongPollingEnabled();
-  if (tgToken && poll) {
-    console.log(
-      "[telegram] Long polling: домен не нужен. Убедитесь, что в BotFather нет активного вебхука на чужой URL — при старте выполняется deleteWebhook.",
-    );
-  } else if (tgToken && !tgSecret) {
-    console.warn(
-      "[telegram] Задан TELEGRAM_BOT_TOKEN, но нет TELEGRAM_WEBHOOK_SECRET. Либо добавьте секрет и вебхук, либо для теста без домена: TELEGRAM_POLLING=1 в .env",
-    );
+let telegramReceiver: AbortController | undefined;
+let notificationLoopsStarted = false;
+
+function syncTelegram() {
+  telegramReceiver?.abort();
+  telegramReceiver = undefined;
+  if (!getTelegramBotToken()) {
+    if (!notificationLoopsStarted) {
+      for (const name of ["trafficNotify", "expiryNotify", "dailyGiftNotify", "triggerMailings", "scheduledMailings"] as const) {
+        workerRegistry.markStopped(name);
+      }
+    }
+    return;
   }
-  if (!tgToken && tgSecret) {
-    console.warn(
-      "[telegram] Задан TELEGRAM_WEBHOOK_SECRET без TELEGRAM_BOT_TOKEN — вебхук не подключён.",
+  if (isTelegramLongPollingEnabled()) {
+    telegramReceiver = new AbortController();
+    void startTelegramLongPolling(telegramReceiver.signal).catch((e) =>
+      console.error("[telegram] polling crashed:", e instanceof Error ? e.message : e),
     );
+  } else if (isTelegramWebhookEnabled()) {
+    console.log("[telegram] Приём сообщений через POST /api/telegram/webhook");
+  } else {
+    console.warn("[telegram] Приём команд отключён. Проверьте TELEGRAM_POLLING и TELEGRAM_WEBHOOK_SECRET.");
+  }
+  void resolveTelegramBotUsername().catch(() => {});
+  if (!notificationLoopsStarted) {
+    notificationLoopsStarted = true;
+    startAutoTrafficNotifyLoop();
+    startAutoExpiryNotifyLoop();
+    startDailyGiftNotifyLoop();
+    startTriggerMailingsLoop();
+    startScheduledMailingsLoop();
   }
 }
+
+const unsubscribeTelegram = onPanelBotTokenChanged(() => queueMicrotask(syncTelegram));
 
 const app = createApp();
 const tlsServer = startManagedTls(app);
@@ -143,31 +159,7 @@ const server = app.listen(PORT, process.env.LISTEN_HOST?.trim() || "127.0.0.1", 
   void settlePendingReferralRewards().catch((e) =>
     console.error("[referral] settle pending:", e instanceof Error ? e.message : e),
   );
-  if (isTelegramWebhookEnabled()) {
-    const hint = process.env.PUBLIC_API_URL ?? `http://127.0.0.1:${PORT}`;
-    console.log(
-      `[telegram] Вебхук: POST ${hint.replace(/\/$/, "")}/api/telegram/webhook/<TELEGRAM_WEBHOOK_SECRET>`,
-    );
-  }
-  if (isTelegramLongPollingEnabled() && getTelegramBotToken()) {
-    void startTelegramLongPolling().catch((e) =>
-      console.error("[telegram] polling crashed:", e instanceof Error ? e.message : e),
-    );
-  }
-  if (getTelegramBotToken()) {
-    void resolveTelegramBotUsername().catch(() => {});
-    startAutoTrafficNotifyLoop();
-    startAutoExpiryNotifyLoop();
-    startDailyGiftNotifyLoop();
-    startTriggerMailingsLoop();
-    startScheduledMailingsLoop();
-  } else {
-    workerRegistry.markStopped("trafficNotify");
-    workerRegistry.markStopped("expiryNotify");
-    workerRegistry.markStopped("dailyGiftNotify");
-    workerRegistry.markStopped("triggerMailings");
-    workerRegistry.markStopped("scheduledMailings");
-  }
+  syncTelegram();
   // Всегда: снимать истёкших с узлов (не зависит от Telegram).
   startExpiredSubscriptionAccessLoop();
   startConfigVaultAutoCheckLoop();
@@ -208,6 +200,8 @@ function gracefulShutdown(signal: string): void {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log(`[process] received ${signal}, flushing stores and shutting down…`);
+  unsubscribeTelegram();
+  telegramReceiver?.abort();
   stopConfigVaultSyncLoop();
   stopTrafficFillLoop();
   stopPaymentSessionsLifecycleLoop();

@@ -95,6 +95,7 @@ function makeDraft(webAppNewYearTheme: boolean): PanelSettings {
       geminiHttpsProxy: "",
     },
     security: {
+      rknCheckEnabled: true,
       maskSecrets: true,
       confirmDangerousActions: true,
       autoLogoutMinutes: null,

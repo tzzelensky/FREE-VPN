@@ -1,5 +1,6 @@
 import { telegramDeleteWebhook, telegramGetUpdates } from "./api.js";
-import { getTelegramBotToken } from "./env.js";
+import { setTimeout as delay } from "node:timers/promises";
+import { explicitTelegramPolling, getTelegramBotToken } from "./env.js";
 import { handleTelegramUpdate } from "./handleUpdate.js";
 
 type Update = { update_id: number };
@@ -12,27 +13,26 @@ function asUpdate(raw: unknown): Update | null {
   return null;
 }
 
-/**
- * Long polling для локальной отладки без публичного URL (вебхук Telegram на localhost не доставляет).
- */
-export async function startTelegramLongPolling(): Promise<void> {
-  if (!getTelegramBotToken()) {
-    console.warn("[telegram] polling: нет TELEGRAM_BOT_TOKEN");
-    return;
-  }
-  try {
-    await telegramDeleteWebhook();
-    console.log("[telegram] Вебхук сброшен (deleteWebhook), запущен long polling.");
-    console.log("[telegram] handlers: home=delete-then-welcome (2026-06-03)");
-  } catch (e) {
-    console.error("[telegram] deleteWebhook:", e instanceof Error ? e.message : e);
-  }
-
-  let offset = 0;
-  for (;;) {
+/** Each receiver owns its offset. Never acknowledge one bot's updates on another bot. */
+export async function startTelegramLongPolling(signal: AbortSignal): Promise<void> {
+  const token = getTelegramBotToken();
+  if (!token || signal.aborted) return;
+  // Only an explicit polling configuration authorizes removing an existing webhook.
+  if (explicitTelegramPolling()) {
     try {
-      const batch = await telegramGetUpdates(offset);
+      await telegramDeleteWebhook();
+    } catch (e) {
+      console.error("[telegram] deleteWebhook:", e instanceof Error ? e.message : e);
+    }
+  }
+  const active = () => !signal.aborted && getTelegramBotToken() === token;
+  let offset = 0;
+  console.log("[telegram] Запущен приём сообщений через getUpdates.");
+  while (active()) {
+    try {
+      const batch = await telegramGetUpdates(offset, signal);
       for (const raw of batch) {
+        if (!active()) return;
         const u = asUpdate(raw);
         if (!u) continue;
         try {
@@ -43,8 +43,13 @@ export async function startTelegramLongPolling(): Promise<void> {
         offset = u.update_id + 1;
       }
     } catch (e) {
-      console.error("[telegram] getUpdates:", e instanceof Error ? e.message : e);
-      await new Promise((r) => setTimeout(r, 3500));
+      if (!active()) return;
+      const message = e instanceof Error ? e.message : String(e);
+      const conflict = /conflict|webhook|other getUpdates/i.test(message);
+      console.error("[telegram] getUpdates:", conflict
+        ? "Конфликт. Проверьте активный вебхук и другие запущенные экземпляры бота."
+        : message);
+      await delay(conflict ? 60000 : 3500, undefined, { signal }).catch(() => undefined);
     }
   }
 }

@@ -24,6 +24,8 @@
 | 6 | Показать текущую ссылку и команду туннеля. |
 | 7 | Оставить данные для переустановки, удалить после проверки копии или удалить всё локальное содержимое панели, включая архивы. |
 
+Вкладка «Система» каждые 30 минут сверяет установленную версию с веткой GitHub. Для локального архива и старого менеджера без данных об источнике используется `tzzelensky/FREE-VPN@main`. Для установки откройте `sudo free-vpn` → 1 и выберите нужный источник. Если в старой панели написано «Git-обновления недоступны», выберите 1 → 2 для первого обновления с официального main. Для своего форка используйте 1 → 5.
+
 Собирайте изменения в своём форке. Формат источника — `owner/repo@branch`. Архив должен содержать совместимую версию с менеджером. Используйте только доверенный код, он получает доступ к данным панели. Обновление останавливается при правках файлов версии и при изменениях SQL-схемы. Смена версии и создание копии требуют короткой остановки службы. Старые каталоги сохраняются, следите за местом на диске. Менеджер устанавливается отдельно, веб-обновления и изменение HTTPS через браузер заблокированы.
 
 ### Копии и перенос
@@ -44,6 +46,8 @@ Use an interactive SSH session with systemd, apt and Python 3.10+. Review the in
 Confirm the address suggested via api.ipify.org or enter your own. Open the selected HTTPS port at your provider. With your consent Certbot requests a [Let's Encrypt certificate](https://letsencrypt.org/2026/03/11/shorter-certs-certbot). TCP 80 must be free and reachable for issuance and renewal. The renewal timer runs every eight hours. If HTTPS fails, run the printed SSH command on your computer, check the SSH user, host and port, then open the local URL. SSH must allow forwarding. External subscriptions and webhooks require public access.
 
 Run `sudo free-vpn` to reconnect, inspect progress, continue after reboot or cancel. The menu is in Russian. Select **1** to update or roll back code, **2** to repair the service, **3** to reset the password and revoke sessions, **4** to change the address or retry HTTPS, **5** for backups and migration, **6** for URLs or **7** for removal. Removal can retain data, keep a verified archive, or delete all managed local data and archives. External databases are preserved.
+
+The System tab checks GitHub every 30 minutes. Local archives and legacy managers without source metadata use `tzzelensky/FREE-VPN@main`. For the first update on an older panel, run `sudo free-vpn` and choose 1 then 2 for official main, or 1 then 5 for your own fork.
 
 Updates accept official main, a trusted public GitHub fork (`owner/repo@branch`) or a compatible tar.gz archive. Local edits and SQL schema changes block automatic replacement. Updates create a verified snapshot first. Rollback switches code only. Monitor disk usage as older versions remain on disk.
 

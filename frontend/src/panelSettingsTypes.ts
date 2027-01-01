@@ -137,6 +137,7 @@ export type PanelSettings = {
     geminiSshHost?: string;
   };
   security: {
+    rknCheckEnabled: boolean;
     maskSecrets: boolean;
     confirmDangerousActions: boolean;
     autoLogoutMinutes: number | null;

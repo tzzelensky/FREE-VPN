@@ -1,3 +1,4 @@
+import { managedUpdateCheck } from "../managedUpdates.js";
 import { Router } from "express";
 import { execFile } from "node:child_process";
 import fs from "node:fs";
@@ -162,6 +163,7 @@ export async function resolveLatestUpdateTag(appRoot: string): Promise<{
 }
 
 async function runUpdateCheck(appRoot: string, currentVersion: string): Promise<{ status: number; payload: Record<string, unknown> }> {
+  if (process.env.FREE_VPN_RUNTIME) return managedUpdateCheck(appRoot, currentVersion);
   if (!hasGitRepo(appRoot) || !(await git(appRoot, ["remote"]).catch(() => "")).split("\n").includes("origin")) {
     return {
       status: 200,
@@ -263,7 +265,7 @@ router.get("/check", async (req, res) => {
   }
 
   const result = await inFlightUpdateCheck;
-  if (result.status === 200) {
+  if (result.status === 200 && result.payload.ok) {
     cachedUpdateCheck = { at: Date.now(), currentVersion, payload: result.payload };
   }
   if (result.status !== 200) {

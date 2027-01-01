@@ -43,7 +43,6 @@ import systemLogsRouter from "./routes/systemLogs.js";
 import statisticsRouter from "./routes/statistics.js";
 import panelUpdatesRouter from "./routes/panelUpdates.js";
 import panelHttpsRouter from "./routes/panelHttps.js";
-import { isTelegramWebhookEnabled } from "./telegram/env.js";
 import { requireAuth } from "./middleware/requireAuth.js";
 import { dataDir, storageMode } from "./documentStorage.js";
 import { workerRegistry } from "./workerRegistry.js";
@@ -522,9 +521,8 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use("/api/test-feedback", testFeedbackRouter);
   app.use("/api/daily-gift", dailyGiftRouter);
   app.use("/api/webapp-banners", webappBannersRouter);
-  if (isTelegramWebhookEnabled()) {
-    app.use("/api/telegram", telegramRouter);
-  }
+  // The router checks the current token, secret and delivery mode on every request.
+  app.use("/api/telegram", telegramRouter);
   app.use("/api/qa/report", requireAuth, express.static(qaReportDir(), { fallthrough: false }));
   if (testHooksEnabled()) {
     app.use("/api/__test__", testHooksRouter);

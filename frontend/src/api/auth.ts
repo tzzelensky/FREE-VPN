@@ -176,6 +176,7 @@ export async function changeAdminPassword(
 }
 
 export type PanelUpdateCheckDto = {
+  managed?: boolean;
   ok: boolean;
   gitAvailable: boolean;
   updateAvailable: boolean;

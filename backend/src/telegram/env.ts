@@ -51,9 +51,15 @@ function envFlag(name: string): boolean {
   return v === "1" || v === "true" || v === "yes" || v === "on";
 }
 
-/** Локальная разработка без домена: long polling вместо вебхука. */
-export function isTelegramLongPollingEnabled(): boolean {
+export function explicitTelegramPolling(): boolean {
   return envFlag("TELEGRAM_POLLING") || envFlag("TELEGRAM_USE_POLLING");
+}
+
+export function isTelegramLongPollingEnabled(): boolean {
+  if (process.env.TELEGRAM_POLLING?.trim() || process.env.TELEGRAM_USE_POLLING?.trim()) {
+    return explicitTelegramPolling();
+  }
+  return Boolean(process.env.FREE_VPN_RUNTIME && !getTelegramWebhookSecret());
 }
 
 /** Вебхук: токен + секрет и не включён режим polling. */

@@ -163,6 +163,7 @@ export type PanelSettings = {
     geminiSshHost?: string;
   };
   security: {
+    rknCheckEnabled: boolean;
     maskSecrets: boolean;
     confirmDangerousActions: boolean;
     autoLogoutMinutes: number | null;
@@ -370,6 +371,7 @@ export function defaultPanelSettings(): PanelSettings {
       geminiSshHost: "",
     },
     security: {
+      rknCheckEnabled: !/^(0|no|false|off)$/i.test(process.env.RKN_CHECK_ENABLED?.trim() ?? ""),
       maskSecrets: true,
       confirmDangerousActions: true,
       autoLogoutMinutes: null,

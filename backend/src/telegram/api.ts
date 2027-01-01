@@ -38,7 +38,7 @@ function isRetryableHttpStatus(status: number): boolean {
 async function tgCall<T>(
   method: string,
   body: Record<string, unknown>,
-  opts?: { timeoutMs?: number; maxAttempts?: number },
+  opts?: { timeoutMs?: number; maxAttempts?: number; signal?: AbortSignal },
 ): Promise<TelegramOk<T>> {
   const token = getTelegramBotToken();
   if (!token) return { ok: false, description: "no_token" };
@@ -59,10 +59,11 @@ async function tgCall<T>(
       res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json; charset=utf-8" },
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: opts?.signal ? AbortSignal.any([opts.signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
         body: payload,
       });
     } catch (e) {
+      if (opts?.signal?.aborted) return { ok: false, description: "cancelled" };
       const msg = formatFetchError(e);
       if (attempt < maxAttempts) {
         const delayMs = isTest ? 10 : RETRY_DELAYS_MS[attempt - 1]!;
@@ -77,6 +78,7 @@ async function tgCall<T>(
     try {
       data = (await res.json()) as TelegramOk<T>;
     } catch {
+      if (opts?.signal?.aborted) return { ok: false, description: "cancelled" };
       if (attempt < maxAttempts && isRetryableHttpStatus(res.status)) {
         const delayMs = isTest ? 10 : RETRY_DELAYS_MS[attempt - 1]!;
         console.warn(`[telegram] ${method}: non-JSON HTTP ${res.status} (attempt ${attempt}/${maxAttempts}), retry in ${delayMs}ms`);
@@ -702,7 +704,7 @@ export async function sendTelegramVideoBinary(
   return mid;
 }
 
-export async function telegramGetUpdates(offset: number): Promise<unknown[]> {
+export async function telegramGetUpdates(offset: number, signal?: AbortSignal): Promise<unknown[]> {
   const r = await tgCall<unknown[]>(
     "getUpdates",
     {
@@ -719,7 +721,7 @@ export async function telegramGetUpdates(offset: number): Promise<unknown[]> {
         "pre_checkout_query",
       ],
     },
-    { timeoutMs: 55_000 },
+    { timeoutMs: 55_000, signal },
   );
   if (!r.ok) throw new Error(r.description ?? "getUpdates failed");
   return Array.isArray(r.result) ? r.result : [];

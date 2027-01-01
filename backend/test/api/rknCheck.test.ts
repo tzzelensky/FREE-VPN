@@ -7,23 +7,39 @@ import {
   isValidIpv4,
   sanitizeRknTarget,
 } from "../../src/rknCheckService.js";
+import { loginAsAdmin } from "../helpers/auth.js";
+import { defaultPanelSettings } from "../../src/panelSettingsTypes.js";
+import { getPanelSettings, initPanelSettings } from "../../src/panelSettings.js";
 import { getTestApp, resetTestData } from "../helpers/app.js";
 
 describe("Panel RKN Check (enterno.io/rkn)", () => {
   beforeEach(() => {
-    vi.stubEnv("RKN_CHECK_ENABLED", "1");
+    vi.stubEnv("RKN_CHECK_ENABLED", undefined);
     resetTestData();
     clearRknCheckCache();
   });
 
   afterEach(() => { vi.unstubAllEnvs(); });
 
-  it("does not contact external checkers by default", async () => {
-    vi.stubEnv("RKN_CHECK_ENABLED", undefined);
+  it("defaults to on and honors an explicit legacy opt-out", () => {
+    expect(defaultPanelSettings().security.rknCheckEnabled).toBe(true);
+    vi.stubEnv("RKN_CHECK_ENABLED", "0");
+    expect(defaultPanelSettings().security.rknCheckEnabled).toBe(false);
+  });
+
+  it("persists the switch and skips even forced requests while off", async () => {
+    const agent = await loginAsAdmin(getTestApp());
+    await agent.patch("/api/settings").send({security: {rknCheckEnabled: false}}).expect(200);
+    await agent.patch("/api/settings").send({security: {maskSecrets: true}}).expect(200);
+    initPanelSettings();
+    expect(getPanelSettings().security.rknCheckEnabled).toBe(false);
     const fetchImpl = vi.fn();
     const res = await checkPanelRknStatus({ target: "panel.example", force: true, fetchImpl });
     expect(res.error).toBe("disabled");
     expect(fetchImpl).not.toHaveBeenCalled();
+    await agent.patch("/api/settings").send({security: {rknCheckEnabled: true}}).expect(200);
+    initPanelSettings();
+    expect(getPanelSettings().security.rknCheckEnabled).toBe(true);
   });
 
   it("validates and sanitizes targets safely", () => {

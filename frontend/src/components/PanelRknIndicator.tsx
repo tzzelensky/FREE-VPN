@@ -74,6 +74,8 @@ export default function PanelRknIndicator() {
     };
   }, [expanded]);
 
+  if (data?.error === "disabled") return null;
+
   const effectiveStatus: PanelRknStatus | "loading" = loading && !data ? "loading" : (data?.status ?? "unknown");
   const tone = statusTone(effectiveStatus);
   const tooltip = defaultTooltip(effectiveStatus, data);

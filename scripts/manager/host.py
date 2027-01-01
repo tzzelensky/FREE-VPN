@@ -11,6 +11,7 @@ import secrets
 import shutil
 import socket
 import subprocess
+import tarfile
 import tempfile
 import time
 import urllib.parse
@@ -246,6 +247,13 @@ def download(url, target):
     run("curl", "--proto", "=https", "-fsSL", "--retry", "2", "--max-time", "300", "-o", target, url)
 
 
+def archive_revision(src):
+    # GitHub records the exact commit in the git-archive global PAX header.
+    with tarfile.open(src, "r:*") as archive:
+        sha = archive.pax_headers.get("comment", "")
+        return sha if re.fullmatch("[0-9a-f]{40}", sha) else ""
+
+
 def build(source, release):
     dest = BASE / release
     with tempfile.TemporaryDirectory(dir=BASE) as tmp:
@@ -260,6 +268,7 @@ def build(source, release):
             download(f"https://codeload.github.com/{repo}/tar.gz/{ref}", src)
         tree = tmp / "tree"
         tree.mkdir()
+        revision = archive_revision(src)
         unpack(src, tree, True)
         roots = list(tree.iterdir())
         project = roots[0] if len(roots) == 1 else tree
@@ -290,6 +299,7 @@ def build(source, release):
     run("chmod", "-R", "a+rX,go-w", dest)
     if not (dest / "frontend/dist/index.html").is_file() or not (dest / "backend/dist/index.js").is_file():
         raise ValueError("Сборка неполна")
+    write(ETC / (release + ".revision"), revision)
     files = manifest(dest, True)
     save(ETC / release, dict(sorted(files.items())))
     return digest(ETC / release)[:12]
@@ -377,6 +387,15 @@ def certificate(s):
 
 def service(s):
     root = BASE / s["release"] / "backend"
+    source = s.get("source", OFFICIAL)
+    if source.startswith("/"):
+        source = "archive"
+    elif not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+@[a-zA-Z0-9_./-]+", source) or ".." in source:
+        raise ValueError("Недопустимый источник GitHub")
+    metadata = ETC / (s["release"] + ".revision")
+    revision = metadata.read_text().strip() if metadata.is_file() else ""
+    if revision and not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("Недопустимая версия GitHub")
     credentials = ""
     if s.get("tls"):
         live = ETC / "acme/live" / s["tls"]
@@ -394,6 +413,8 @@ User={APP}
 UMask=0077
 RuntimeDirectory=free-vpn
 Environment=FREE_VPN_RUNTIME=/run/free-vpn
+Environment=FREE_VPN_SOURCE={source}
+Environment=FREE_VPN_REVISION={revision}
 Environment=DOTENV_CONFIG_PATH={envfile(s)}
 Environment=PATH={NODE}/bin:/usr/bin:/bin
 {credentials}

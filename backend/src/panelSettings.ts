@@ -200,6 +200,7 @@ function mergeSettings(raw: Partial<PanelSettings> | null): PanelSettings {
         .slice(0, 253),
     },
     security: {
+      rknCheckEnabled: raw.security?.rknCheckEnabled ?? base.security.rknCheckEnabled,
       maskSecrets:
         raw.security?.maskSecrets !== undefined ? raw.security.maskSecrets === true : base.security.maskSecrets,
       confirmDangerousActions:
@@ -329,12 +330,23 @@ export function getPanelBotToken(): string {
   return (process.env.TELEGRAM_BOT_TOKEN ?? "").trim();
 }
 
+const botTokenListeners = new Set<() => void>();
+
+export function onPanelBotTokenChanged(listener: () => void): () => void {
+  botTokenListeners.add(listener);
+  return () => { botTokenListeners.delete(listener); };
+}
+
 export function setPanelBotToken(token: string | null): void {
+  const previous = getPanelBotToken();
   const secrets = { ...(cachedSecrets ?? readSecretsFile()) };
   const t = String(token ?? "").trim();
   if (t) secrets.botToken = t;
   else delete secrets.botToken;
   writeSecretsFile(secrets);
+  if (previous !== getPanelBotToken()) {
+    for (const listener of botTokenListeners) listener();
+  }
 }
 
 export function getPanelGeminiApiKey(): string {

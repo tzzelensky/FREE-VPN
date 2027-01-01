@@ -1,3 +1,4 @@
+import io
 import os
 import secrets
 import socket
@@ -22,7 +23,9 @@ class Tests(unittest.TestCase):
         self.root = Path(temp.name)
         self.data = self.root / "panel"
         self.data.mkdir()
-        self.s = dict(data="panel", release="test", host="panel.example.org", local=host.free_port(22010), port=8443)
+        self.s = dict(
+            data="panel", release="test", host="panel.example.org", local=host.free_port(22010), port=8443
+        )
         self.password = secrets.token_urlsafe(24)
         for k, v in dict(DATA=self.root, APP=None, PASSWORD=self.root / "password").items():
             context = patch.object(host, k, v)
@@ -88,6 +91,55 @@ class Tests(unittest.TestCase):
             self.assertIn("shortlived", args)
         self.assertIn("LoadCredential=key:", host.service(target))
         self.assertNotIn("LoadCredential", host.service(self.s))
+
+    def test_loader(self):
+        with patch.dict(os.environ, {"NO_COLOR": "1"}):
+            first = manager.loader(1, 65, 80)
+            self.assertIn("2/5  Сборка панели", first)
+            self.assertIn("01:05", first)
+            self.assertNotEqual(first, manager.loader(1, 65.2, 80))
+            self.assertLess(len(manager.loader(1, 65, 32).removeprefix("\r\033[2K")), 32)
+
+    def test_enter_leaves_installation_running(self):
+        pending = self.root / "install"
+        host.save(pending, {"step": 1})
+        output = io.StringIO()
+        output.isatty = lambda: True
+        with (
+            patch.object(manager, "PENDING", pending),
+            patch.object(manager, "ctl", return_value=True) as ctl,
+            patch.dict(os.environ, {"TERM": "xterm"}),
+            patch("sys.stdout", output),
+            patch("sys.stdin", io.StringIO("\n")),
+            patch("select.select", return_value=([1], [], [])),
+        ):
+            manager.watch()
+        ctl.assert_called_once_with("is-active", manager.JOB)
+        self.assertTrue(pending.exists())
+        self.assertTrue(output.getvalue().endswith("\r\033[2K"))
+
+    def test_uninstall_requires_confirmation(self):
+        with patch.object(manager, "clean") as clean, patch("builtins.input", side_effect=["3", "нет"]):
+            manager.dispatch("uninstall", self.s)
+            clean.assert_not_called()
+        with patch.object(manager, "remove") as remove:
+            manager.dispatch("remove", self.s)
+            remove.assert_called_once_with(self.s)
+
+    def test_github_revision_and_source(self):
+        archive_file = self.root / "source.tar.gz"
+        commit = "a" * 40
+        with tarfile.open(archive_file, "w:gz", pax_headers={"comment": commit}) as tar:
+            tar.addfile(tarfile.TarInfo("repo/file"))
+        self.assertEqual(host.archive_revision(archive_file), commit)
+        with patch.object(host, "ETC", self.root):
+            (self.root / "test.revision").write_text(commit)
+            unit = host.service(dict(self.s, source="owner/fork@dev"))
+            self.assertIn("Environment=FREE_VPN_SOURCE=owner/fork@dev", unit)
+            self.assertIn("Environment=FREE_VPN_REVISION=" + commit, unit)
+            self.assertNotIn("/private/archive", host.service(dict(self.s, source="/private/archive")))
+            with self.assertRaises(ValueError):
+                host.service(dict(self.s, source="invalid source"))
 
     def test_address(self):
         for bad in ["-oProxyCommand=a", "https://a.com", "1.1.1.256", "a..com", "a.com/xx"]:
@@ -165,6 +217,7 @@ class Tests(unittest.TestCase):
             PATH=os.environ["PATH"],
             HOME=str(self.root),
             FREE_VPN_RUNTIME=str(runtime),
+            RKN_CHECK_ENABLED="0",
             DOTENV_CONFIG_PATH=str(host.envfile(self.s)),
         )
         proc = subprocess.Popen(["node", "dist/index.js"], env=env, cwd=root / "backend")

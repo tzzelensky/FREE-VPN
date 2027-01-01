@@ -306,6 +306,10 @@ router.patch("/", (req, res) => {
               body.settings.security.autoLogoutMinutes !== undefined
                 ? body.settings.security.autoLogoutMinutes
                 : prev.security.autoLogoutMinutes,
+            rknCheckEnabled:
+              typeof body.settings.security.rknCheckEnabled === "boolean"
+                ? body.settings.security.rknCheckEnabled
+                : prev.security.rknCheckEnabled,
             manualTrafficAdjust:
               body.settings.security.manualTrafficAdjust !== undefined
                 ? body.settings.security.manualTrafficAdjust === true
